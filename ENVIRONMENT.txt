@@ -1,0 +1,15 @@
+Environment
+Computation: Python 3.10 or later, standard library only (supplement/, independent-checks/*.py, independent-checks/grid/check.py).
+Run with assertions enabled and -B; do not use -I (network_test.py --selftest and verify.py import or run sibling modules).
+Where python3 is a shim, use an explicit interpreter, e.g. `uv run --no-project --python 3.12 python3 -B verify.py`.
+independent-checks/corpus/: C++17 compiler (direct.cc) and Python; not re-run for this release (recorded output included).
+Paper: XeTeX through Tectonic 0.17.0 (xdvipdfmx), packages listed in the preamble; no BibTeX.
+Threads: one (OMP_NUM_THREADS=1 and BLAS equivalents; the code is single-threaded standard-library Python).
+Release replay (12 December 2026): CPython 3.12.11 (Homebrew, /opt/homebrew/bin/python3.12 -B), macOS 27.2.1 on Apple silicon.
+Full replay inputs (not redistributed; checked by SHA-256 before use): Goeyvaerts.rda 8f6d46a34a8963ec79f507d0094c8c54a003b2a4c8a1dd1128a76887acad93c6,
+compiled_pub_els.rds 496a96b264100ea6120c449c8d0d12df4ab5c8eadb176d6799d150458fc9417a,
+combined_empirical_diff_fs.csv 80447f064ad42800373e82eb5191abeb78bde4fde6361a6eeeaf55fa4ac9501f.
+CI: ubuntu-latest, CPython 3.12; default replay and the three independent checks (no network access to the pinned sources).
+Comparisons: verify.py compares regenerated tables and logs byte for byte (logs after newline normalisation); the independent
+checks' standard output is compared byte for byte with the recorded files; timing lines (from /usr/bin/time) are written to
+standard error and are not compared. Not a locked container.

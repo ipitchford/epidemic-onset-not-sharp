@@ -1,0 +1,7 @@
+Distinct nonzero absolute gap functions: 12
+Largest absolute gap at pairs (n, upper, i, j):
+7 000111111111111111111 0 4
+7 000111111111111111111 0 5
+7 000111111111111111111 0 6
+maximum absolute pair gap rate in 1.751547073762 1.751547073763 value in 0.042883444585 0.042883444586
+maximum mean absolute gap rate in 2.682551984458 2.682551984459 value in 0.001644820662 0.001644820663

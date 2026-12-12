@@ -1,0 +1,9 @@
+Verified 2406 candidates, skipped 260. Explicit vertex deletion tests = 3009.
+All 40 rows of corpus.csv match. Totals excluding initial cutoff: [82, 55796, 0, 29962, 62, 0, 6, 0, 6, 4, 11]
+Minimum absolute network escape gap 7.169261601939295e-07 maximum absolute adjustment in percentage points 0.45715393314294217
+Distinct networks with escape sign flips: 11 direction (simple positive, raw positive): Counter({(True, False): 11})
+Distinct networks with estimated positives on negative cells: 21 all >2SE on sole cactus, c=.30, D=9 to 14
+Number of zero estimates on positive predictions: 0 largest magnitude of wrong sign effect in standard errors: 0.4330225811643864
+Distinct networks with negative simulations on positive cells: 4 and with positive simulations over two SE on negative cells: 1
+Direct test and low-link implementation agree on all 2146 IDs, component sizes, simple edges, degree maxima, D1, loop counts and both degree histograms.
+All topology aggregates match.

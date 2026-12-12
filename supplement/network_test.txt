@@ -1,0 +1,2 @@
+All 1099 labelled small graphs and 29 household types match vertex deletion.
+All 40 corpus sign totals reproduced from the topology histogram.

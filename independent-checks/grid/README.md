@@ -1,0 +1,17 @@
+# Independent check of the discrete profile comparison
+
+Run Python 3.10 or later with `python check.py /path/to/supplement`. The script uses the standard library. It reads graphs.csv for the calculation, then compares its own results with profile_grid.csv and, when present, grid_test.csv. The saved run used both tables.
+
+## Method and scope
+
+I checked the 199 infection-age slots, the 200-step global clock, the midpoint sampling and the ordering of recovery and transmission against Burchard et al.'s primary implementation at Duke GitLab, project 62140, commit 7895b88a8e4f8b53ba19370c4806ee1ad1e56eca. The files were support_functions_discrete.R (87–151), fig1tab1.R (82–87, 126–140) and sim_run_finalsize_coinflip.cpp (67–179). In particular, when transmission goes first and the same person recovers, the transmission still counts. A stale comment describes the opposite convention.
+
+The check samples no epidemics. It integrates over the number K of opportunities available to an infectious person. With recovery probability γ, P(K ≥ k) = (1 − γ/2)(1 − γ)^(k−1) for k from 1 through the age limit. Conditional on K, each neighbour receives transmission independently with a common probability. An infection queue therefore gives the expected final count without a closed-cut recurrence. All scales are matched numerically to high precision. The authors used a root solver with finite tolerance. This check evaluates the ideal matched law.
+
+Queue means are for unrestricted calendar time. I separately convolved positive first-success delay masses along paths, keeping an overflow bin at day 201, and summed over paths. The absolute losses I found fall inside the interval programme's conservative bounds. Decimal calculations at 52 digits provide a numerical cross-check. The main interval programme supplies the rigorous enclosures.
+
+## Reading the disagreements
+
+The sign table has 580 disagreements on cyclic households, including 145 at D = 7 and c = 0.10. All have positive final-size differences and negative escape differences. Without calendar censoring every forest has zero final-size difference. The question marks in the comparison refer to the main intervals straddling zero.
+
+For exactly matched scales, imposing the global calendar limit creates an additional, extremely small effect. Each forest in the sample is either a matching or one star with possible isolates. A matching has no two-edge path. In a star of at least two leaves the two-step delay determines the entire difference after censoring. Normalise the probability of a late two-step arrival by removing the common factor (1 − γ/2)^2 (1 − γ)^199. For the constant model the 198 ways of splitting 201 into two ages between 1 and 199 give a lower bound of 198 c² (1−c)^199. This decreases over the grid. For the varying model each daily transmission probability is bounded by 2 i² (0.61)^i. At total age j the normalised two-step loss is at most 4 (j−1)(j/2)^4 (0.61)^j. The ratio of successive terms is below 0.63 for j ≥ 201. The script checks the resulting upper-to-lower ratio is below 0.006 by rational arithmetic. Each star thus has strictly greater expected size under the peaked profile with calendar censoring. This adds 339 disagreements (four at the highlighted cell) if one counts arbitrarily small effects in the ideal censored model. These extra signs need not survive numerical tolerance in matching.

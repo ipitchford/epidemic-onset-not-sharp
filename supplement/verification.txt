@@ -1,0 +1,15 @@
+PASS original household source
+PASS diamond
+PASS verify_connector
+PASS values
+PASS households
+PASS all_rates
+PASS rate_maxima
+PASS sensitivity
+PASS moment_check
+PASS profile_grid
+PASS corpus
+Reconstructed ordered pairs by path multiplicity: {1: 2760, 2: 756, 4: 24}
+PASS paths
+PASS network_test
+All requested calculations match. Raw diary input: True Raw study inputs: True

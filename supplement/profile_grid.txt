@@ -1,0 +1,18 @@
+N 199 D 7 triangle at c 0.1239388 difference in 0.000000005200 0.000000005201
+N 199 D 7 triangle at c 0.1239389 difference in -0.000000017205 -0.000000017204
+N 200 D 7 triangle at c 0.1239388 difference in 0.000000005200 0.000000005201
+N 200 D 7 triangle at c 0.1239389 difference in -0.000000017205 -0.000000017204
+Max calendar loss bounds for n<=7, D=7..14, c>=0.1 (constant, front) 0.000000179178102 0.000000000000055
+K 3 D 7 c 0.10 mean gap 0.004377022978 0.004377022979 escape 0.005387105204 0.005387105205
+K 4 D 7 c 0.10 mean gap 0.005177647035 0.005177647036 escape -0.001659937087 -0.001659937086
+K 6 D 7 c 0.10 mean gap -0.043250260354 -0.043250260353 escape -0.021093265389 -0.021093265388
+c=.10 D=7 household counts by sign (mean, escape) {('?', '?'): 17, ('?', '+'): 8, ('+', '+'): 90, ('?', '-'): 4, ('+', '-'): 145, ('-', '-'): 52}
+K 3 D 7 c 0.15 mean gap -0.006660712169 -0.006660712168 escape -0.006489924678 -0.006489924677
+K 4 D 7 c 0.15 mean gap -0.035122303009 -0.035122303008 escape -0.021148279736 -0.021148279735
+K 6 D 7 c 0.15 mean gap -0.163826579733 -0.163826579732 escape -0.040037445827 -0.040037445826
+K 3 D 7 c 0.30 mean gap -0.046226940946 -0.046226940945 escape -0.033188572987 -0.033188572986
+K 4 D 7 c 0.30 mean gap -0.119983354302 -0.119983354301 escape -0.045833130459 -0.045833130458
+K 6 D 7 c 0.30 mean gap -0.257601271692 -0.257601271691 escape -0.048862170362 -0.048862170361
+Profile classification {'opposite signs': 14, 'all negative without calendar cap': 26}
+Cyclic topology counts, unweighted by multiplicity {('+', '+'): 161, ('+', '-'): 48, ('-', '-'): 631}
+Topologies x grid 1160 households x grid 12640 by sign (mean, escape) {('?', '?'): 680, ('?', '+'): 141, ('+', '+'): 2591, ('?', '-'): 339, ('+', '-'): 580, ('-', '-'): 8309}

@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "When epidemic onset is not sharp: a four-regular counterexample to Aldous's SIR conjecture, a degree-three boundary in the Markov model, and finite tests for network models"
+abstract: "Unrefereed research candidate. Aldous (2017) conjectured that in a very general SIR model on arbitrary networks, a slowly growing number of randomly placed initial cases forces a deterministic epidemic threshold. The printed statement fails for a reason of quantifier order (Proposition 1). The main result (Theorem 2) is that failure persists after that loophole is closed: on deterministic connected four-regular graphs with identical people, equal symmetric contact rates and exponential infectious periods, the fraction ever infected has a non-degenerate two-point limit throughout a fixed open interval of the infection rate, along every subsequence; at equal contact and recovery rates the limits are 0 and 0.42705 with probabilities 0.60256 and 0.39744. One recovery clock shared by all of a person's contacts makes small undirected graphs slightly one-way, and chaining amplifies the difference. Maximum degree three rules this out in the same model (Theorem 4), as do many disjoint routes across large cuts (Theorem 8). For finite networks: the exact number of transmissibility moments that matter (Theorem 10), a two-moment bracket for mean outbreak size (Corollary 11) and a two-contact sign test for peaked infectiousness (Theorem 12), applied to 2,146 published networks and 316 Belgian household contact graphs without using infection data. The construction is an existence proof at astronomical size, not a model of any population. AI-assisted; internally checked by independent exact computation and adversarial review; not peer reviewed; not formalised."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-12"
+doi: "10.5281/zenodo.25133920"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25133920"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25133919"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/epidemic-onset-not-sharp"
+url: "https://evidencepress.org/releases/epidemic-onset-not-sharp/"
+license:
+  - CC0-1.0
+  - MIT
+license-url: "https://github.com/ipitchford/epidemic-onset-not-sharp/blob/main/LICENSE-TEXT.md"
+keywords:
+  - "SIR epidemic"
+  - "epidemic threshold"
+  - "network epidemics"
+  - "directed percolation"
+  - "Aldous conjecture"
+  - "counterexample"
+  - "configuration model"
+  - "random regular graphs"
+  - "transmissibility heterogeneity"
+  - "final size"
+  - "site-bond percolation"
+  - "household contact data"
+preferred-citation:
+  type: article
+  title: "When epidemic onset is not sharp: a four-regular counterexample to Aldous's SIR conjecture, a degree-three boundary in the Markov model, and finite tests for network models"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25133920"
+  url: "https://doi.org/10.5281/zenodo.25133920"
+  status: preprint

@@ -1,0 +1,212 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 12 December 2026 for 0.1.0-candidate from the dated targeted search (supplement/search.md, supplement/queries.txt, supplement/target.yaml), the internal review record and Sections 1, 12 and 13 of the paper. It records scrutiny performed, not a priority claim.",
+ "contributionMap": [
+  {
+   "claim": "The printed Conjecture 1 of Aldous (2017) fails by quantifier order: path graphs inside Aldous's class with vertex-dependent period scales",
+   "unit": "proof",
+   "paperLocation": "Proposition 1, Section 2.2",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "web-indexed journal articles, author pages, arXiv records and full-text search, public data documentation and the Duke replication repository (supplement/search.md; 81 search strings in supplement/queries.txt)",
+     "query": "\"The SI and SIR epidemics on general networks\" counterexamples conjecture answer proof Aldous; Aldous conjecture sharp thresholds counterexample bond percolation erratum"
+    }
+   ],
+   "closestPriorWork": "Aldous 2017 (the conjecture, p. 233) and Aldous 2016 (the bond-percolation analogue)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "presented as a cheap quantifier observation, not the main result; no priority claim"
+  },
+  {
+   "claim": "Persistent two-point limit on deterministic four-regular graphs in the homogeneous exponential model, refuting also the subsequence form of Conjecture 1",
+   "unit": "statement",
+   "paperLocation": "Theorem 2, Sections 2.3-4, equations (3)-(6), Lemma 3",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "web-indexed journal articles, author pages, arXiv records and full-text search, public data documentation and the Duke replication repository (supplement/search.md; 81 search strings in supplement/queries.txt)",
+     "query": "Aldous conjecture \"SIR\" sharp threshold heterogeneous epidemic counterexample proof 2026; SIR undirected graphs directional asymmetry transmission probability two terminal; exact fingerprints 43/72, 29/48, 3721/6912, 22319/41472"
+    }
+   ],
+   "closestPriorWork": "Kenah and Robins 2007 (directed epidemic percolation, forward and backward differences); McCulloch, Roberts and Laing 2016 (small-graph final sizes, the toast graph); Alimohammadi, Borgs and Saberi 2023 (locality on expanders)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "directed percolation and seed-dependent small-graph means are credited; no matching resolution of Conjecture 1 found in the inspected sources"
+  },
+  {
+   "claim": "Amplifying a small directional bias of a shared recovery clock by chains of a degree-preserving connector, with satellite communities so that a local crossing event decides the global outcome",
+   "unit": "method",
+   "paperLocation": "Sections 3-4, Figures 1-2",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "web-indexed journal articles, author pages, arXiv records and full-text search, public data documentation and the Duke replication repository (supplement/search.md; 81 search strings in supplement/queries.txt)",
+     "query": "epidemic percolation networks SIR stochastic reciprocal attack probabilities transmission on motifs triangle diamond \"symmetric\" random recovery; \"percolation\" \"bow-tie\" giant in out directed bottleneck"
+    }
+   ],
+   "closestPriorWork": "two cliques joined by an edge (Aldous 2016, Section 3.2); configuration-model exploration (Janson, Luczak and Windridge 2014)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the exploration arguments are standard; the construction is the contribution; no priority claim"
+  },
+  {
+   "claim": "No mixed regime for maximum degree at most three in the homogeneous exponential model",
+   "unit": "statement",
+   "paperLocation": "Theorem 4, Lemma 5, Section 5",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "web-indexed journal articles, author pages, arXiv records and full-text search, public data documentation and the Duke replication repository (supplement/search.md; 81 search strings in supplement/queries.txt)",
+     "query": "SIR \"first two moments\" transmissibility non seed degree three arbitrary networks site bond Miller; \"epidemic\" \"site-bond percolation\" Meester Trapman SIR 3-regular graph"
+    }
+   ],
+   "closestPriorWork": "Meester and Trapman (site-bond comparison); Russo 1982 (approximate zero-one law)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "proved only in the homogeneous exponential model; no priority claim"
+  },
+  {
+   "claim": "Quantifier issue in the full-sequence statement of Aldous (2016) Proposition 1.1 and Aldous (2017) Proposition 2.1; exact continuity criterion; large cuts restore a deterministic onset",
+   "unit": "statement",
+   "paperLocation": "Proposition 6, Theorems 7-8, Corollary 9, Sections 6-7",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "web-indexed journal articles, author pages, arXiv records and full-text search, public data documentation and the Duke replication repository (supplement/search.md; 81 search strings in supplement/queries.txt)",
+     "query": "\"incipient\" \"Aldous\" threshold giant erratum; \"Aldous\" \"A note\" percolation arbitrary graphs sufficiently slowly \"subsequence\"; site:arxiv.org \"The incipient giant\" Aldous"
+    }
+   ],
+   "closestPriorWork": "Aldous 2016; Alimohammadi, Borgs and Saberi 2023; Alimohammadi, Borgs, van der Hofstad and Saberi 2026",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no erratum for the quantifier issue located; the subsequence form is retained; sprinkling and disjoint paths are classical"
+  },
+  {
+   "claim": "Exact moment requirement D_j: the first D_j transmissibility moments determine outbreak-size moments through order j; forest and cactus characterisations",
+   "unit": "statement",
+   "paperLocation": "Theorem 10, Section 8",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "web-indexed journal articles, author pages, arXiv records and full-text search, public data documentation and the Duke replication repository (supplement/search.md; 81 search strings in supplement/queries.txt)",
+     "query": "\"epidemics\" \"two moments\" \"transmissibility\" \"degree\" outbreak size distribution graph SIR network conditional site-bond subcubic; SIR random infectious periods site bond percolation comparison two moments Kuulasmaa Meester Trapman"
+    }
+   ],
+   "closestPriorWork": "Burchard et al. 2026 (invariance on trees); Miller 2007, 2008; Kuulasmaa 1982",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the forest case is prior work (Burchard et al.); single-vertex replacement is not claimed as new; the D_j formula was not found in the inspected passages"
+  },
+  {
+   "claim": "Two-moment bracket for mean outbreak size; two-contact sign test for peaked infectiousness; interior equality point on cyclic graphs",
+   "unit": "statement",
+   "paperLocation": "Corollary 11, Theorem 12, Proposition 13, Sections 8.1 and 9",
+   "searches": [
+    {
+     "date": "2026-12-12",
+     "corpus": "web-indexed journal articles, author pages, arXiv records and full-text search, public data documentation and the Duke replication repository (supplement/search.md; 81 search strings in supplement/queries.txt)",
+     "query": "\"SIR\" network epidemic probability bond site percolation bounds variability Miller site-bond kenah; convex ordering single crossing transmissibility Wilkinson Sharkey"
+    }
+   ],
+   "closestPriorWork": "Kuulasmaa 1982 and Miller 2008 (upper bound; lower bound with T alone); Wilkinson and Sharkey 2018 (single-crossing comparison)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the upper half of the bracket, Jensen's inequality and the single-crossing argument are credited; no priority claim"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Aldous (2017), The SI and SIR epidemics on general networks, Probab. Math. Statist. 37(2), 229-234",
+   "usedFor": "the exact statement and quantifiers of Conjecture 1 and Proposition 2.1",
+   "readWhat": "published text, Section 4, equation (4.1), Conjecture 1 (p. 233) and Proposition 2.1; the author's earlier draft",
+   "evidenceLocator": "https://doi.org/10.19195/0208-4147.37.2.2",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "Aldous (2016), The incipient giant component in bond percolation on general finite weighted graphs, Electron. Commun. Probab. 21, paper 68",
+   "usedFor": "Proposition 1.1 and Section 3.2 (two cliques joined by an edge)",
+   "readWhat": "arXiv version and published statement, Proposition 1.1 and Sections 2.3 and 3.2",
+   "evidenceLocator": "https://doi.org/10.1214/16-ECP21",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "Burchard et al. (2026), How transmission probability is distributed over the infectious period affects mean epidemic size in networks with cycles, PNAS Nexus 5, pgag400",
+   "usedFor": "the 40 matched settings, the open question for cyclic graphs, the replication package",
+   "readWhat": "Discussion, Methods, Table 1 and note b; replication code and data at the pinned commit (supplement/profile-sources.md)",
+   "evidenceLocator": "https://doi.org/10.1093/pnasnexus/pgag400",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "Goeyvaerts et al. (2018), Household members do not contact each other at random, Proc. R. Soc. B 285, 20182201",
+   "usedFor": "the household contact data and inclusion rules",
+   "readWhat": "Methods and Table 1; the Statnet reproduction vignette (supplement/household-sources.md)",
+   "evidenceLocator": "https://doi.org/10.1098/rspb.2018.2201",
+   "date": "2026-12-12"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "The counterexample graphs are non-explicit, astronomically large and finely tuned; the mixed interval has width about 2.5e-4",
+   "closingQuestion": "Is there an explicit or moderate-size example?",
+   "triedOrSearched": "magnitudes computed in Section 4.4 (14,686 connectors in series for a factor 100)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "the result is a statement about a universal conjecture; stated in the abstract and Section 13"
+  },
+  {
+   "limitation": "The mixed regime needs fewer seeds than satellite communities (k = o(log n))",
+   "closingQuestion": "What happens for seed counts between log n and the number of communities?",
+   "triedOrSearched": "faster seeding gives a deterministic onset in this construction (Section 2.3)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "listed as an open question in Section 12"
+  },
+  {
+   "limitation": "Degree-three boundary proved only for the homogeneous exponential model",
+   "closingQuestion": "Is there a degree-three counterexample with heterogeneous periods inside Aldous's full class?",
+   "triedOrSearched": "the site-bond representation fails for three outgoing trials (1/4 versus 2/9 at r = 1)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "listed as open in Section 12"
+  },
+  {
+   "limitation": "Lemma 3 is written in condensed form and nothing is formalised",
+   "closingQuestion": "Can the block lemma be written in full or formalised?",
+   "triedOrSearched": "two independent readings and an adversarial audit found no error; the requested explicit statements were added",
+   "estimatedCost": "weeks",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "beyond the scope of this release; recorded in Section 13"
+  },
+  {
+   "limitation": "Finite results assume equal transmission probability to every contact, static unweighted contacts and (for strictness) a uniform index case; no infection outcomes are used",
+   "closingQuestion": "Do the tests extend to weighted, directed or time-ordered contacts?",
+   "triedOrSearched": "scope stated in Theorems 10 and 12 and in the network_test.py documentation",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "a different model; stated as out of scope"
+  },
+  {
+   "limitation": "The C++ corpus audit in independent-checks/corpus/ was not re-run for this release",
+   "closingQuestion": "Does a fresh run reproduce corpus/output.txt?",
+   "triedOrSearched": "the Python corpus regeneration (supplement/corpus.py) was replayed from the pinned sources and reproduced corpus.csv and topology_counts.csv byte for byte",
+   "estimatedCost": "under 1 hour with 0.8 GB temporary disk",
+   "decision": "OPEN",
+   "cheap": true,
+   "reasonOpen": "a second, separately written audit of numbers already regenerated by the replayed main pipeline",
+   "whyNotClosedNow": "the batch protocol allows one replay of the frozen package; the release replay regenerated the same corpus tables from the pinned sources, so a C++ rerun would add a second implementation check, not new evidence for any claim"
+  }
+ ],
+ "extensionScout": {
+  "by": "internal AI-assisted review (multi-perspective review and adversarial mathematical audit) and the research lead",
+  "date": "2026-12-12",
+  "proposals": [
+   "the most practically useful corollary for epidemic modellers",
+   "whether the quantifier issue also affects Aldous (2017) Proposition 2.1",
+   "an exact tool where the sign test reports unresolved on small graphs"
+  ],
+  "actions": [
+   "Corollary 11, a two-moment bracket for mean outbreak size (exact on cacti), with independent_check.py --graph for graphs of up to 12 people",
+   "Proposition 6 extended to Aldous (2017) Proposition 2.1",
+   "exact sign tables for all 29 household topologies (profile_grid.csv) and pointers from network_test.py output"
+  ]
+ }
+}

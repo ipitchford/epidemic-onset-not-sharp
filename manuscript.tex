@@ -1,0 +1,785 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scale=.9]{tgheros}
+\usepackage{microtype,booktabs,tikz,fancyhdr,enumitem,xcolor,tabularx,array}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{242238}\definecolor{teal}{HTML}{006461}\definecolor{rust}{HTML}{A54121}
+\definecolor{sand}{HTML}{E9DFC8}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={When epidemic onset is not sharp: a four-regular counterexample to Aldous's SIR conjecture and finite tests for network models},pdfauthor={Anonymous}]{hyperref}
+\urlstyle{same}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\mathrm{Var}}
+\newcommand{\wh}{with probability tending to one}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\kw}[1]{\textsf{\textbf{\color{teal}#1}}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{teal}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{\thesubsection}{.55em}{}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.6em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.9em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}When epidemic onset is not sharp}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\raggedbottom
+\begin{document}
+\noindent{\huge\bfseries\color{ink}When epidemic onset is not sharp}\par
+\vspace{5pt}
+\noindent{\large\sffamily A four-regular counterexample to Aldous's SIR conjecture, a degree-three boundary in the Markov model, and finite tests for network models}\par
+\vspace{0pt}
+\noindent{\sffamily Anonymous\quad\textperiodcentered\quad 12 December 2026\quad\textperiodcentered\quad text CC0-1.0, code MIT}\par
+\noindent{\sffamily\small Version 0.1.0-candidate\quad\textperiodcentered\quad DOI \href{https://doi.org/10.5281/zenodo.25133920}{10.5281/zenodo.25133920}}\par
+\vspace{3pt}
+
+\noindent\kw{Abstract.}
+Aldous (2017) conjectured that in a very general susceptible--infectious--recovered (SIR) model on arbitrary networks, a slowly growing number of randomly placed initial cases forces a deterministic location for the transition from small to large outbreaks. We first note that the printed statement already fails for a reason of quantifier order: different subsequences of networks can have different onsets. The substantive result is that failure persists after that loophole is closed. On deterministic connected four-regular graphs with identical people, equal symmetric contact rates and exponential infectious periods, the fraction ever infected has a non-degenerate two-point limit throughout a fixed open interval of the infection rate, along every subsequence. At equal contact and recovery rates the limiting fractions are $0$ and $0.42705$, with probabilities $0.60256$ and $0.39744$. The mechanism is that one person's recovery clock is shared by all of that person's contacts, which makes travel across a small undirected graph more likely in one direction; repetition amplifies the difference to population scale. In the same homogeneous Markov model, maximum degree three rules out such a mixed regime, so four is the smallest degree that permits it. We show the same quantifier issue in the full-sequence statement of an earlier bond-percolation result of Aldous (2016), give an exact criterion for when a single onset sequence exists, and prove that many disjoint routes across large cuts restore a deterministic onset. For finite networks we give practical tools: the exact number of moments of individual transmissibility that fix each moment of outbreak size, a two-contact test for the sign of the change in mean outbreak size under a peaked infectiousness profile, and a two-moment bracket for mean outbreak size. Applied to published networks and Belgian household contact data, these tools reproduce and explain simulation results without using them. The large-graph construction is an existence proof at astronomical scale and is not a model of any population.
+
+\vspace{4pt}
+\noindent\kw{Status.} AI-assisted research, internally checked by independent exact computation and adversarial review, not peer reviewed. Proofs are written by hand and have not been formalised in a proof assistant.
+
+\tableofcontents
+
+\section{What this paper is about}\label{intro}
+\paragraph{The question.} In an SIR epidemic each person is susceptible, then possibly infectious for a random period, then permanently recovered. Classical theory says that, as an infection parameter increases, outbreaks switch from reaching a negligible fraction of a large population to reaching a positive fraction, and that the switch happens at a well-defined threshold. That is proved for specific, well-mixed or random network models. David Aldous \cite{ald17} asked whether it is true for \emph{every} network, with arbitrary heterogeneity, as long as infectious periods and contact rates are ``not wildly different from exponential''. Conjecture~1 of \cite{ald17} says: if outbreaks are small at one parameter value and large at a higher one, then there is a deterministic threshold between them, in the sense that slightly below it the fraction infected vanishes and slightly above it the fraction is bounded away from zero. The initial cases are a slowly growing number of uniformly chosen people.
+
+\paragraph{Why it matters.} A positive answer would justify talking about \emph{the} epidemic threshold of any large contact network, and would support methods that infer global outbreak behaviour from local network samples \cite{forecast}. A negative answer marks a limit: a contact network can have a range of infection rates where the same parameters give either a negligible or a large outbreak, each with positive probability, however many (slowly growing) seeds are used.
+
+\paragraph{What is new here.}
+\begin{itemize}
+\item The printed conjecture fails for a simple reason (Proposition~\ref{literal}): the onset may drift between subsequences of networks. This is a statement about the order of quantifiers, and we record it so that it is not mistaken for the main result.
+\item The main result (Theorem~\ref{neg}) is a counterexample that survives every such repair: identical people, one fixed rate law, graphs that look locally like a four-regular tree, convergent outbreak profiles, and a two-point limiting outbreak size along every subsequence.
+\item The mechanism is a directional effect. Because each person has one recovery clock for all contacts, the chance that infection crosses a small graph from $s$ to $t$ can differ from the chance from $t$ to $s$, although all contact rates are symmetric (equation~\eqref{diamond}).
+\item In the same homogeneous Markov model, maximum degree three makes the mixed regime impossible (Theorem~\ref{pos}). Many disjoint routes across large cuts also restore a deterministic onset (Theorem~\ref{expt}).
+\item The quantifier issue also affects the printed full-sequence form of an earlier bond-percolation proposition \cite{ald16}; we give an exact criterion (Theorem~\ref{crit}) that repairs it.
+\item For finite networks, three tools that a modeller can compute: the exact number $D_j$ of transmissibility moments needed (Theorem~\ref{order}), a two-contact sign test (Theorem~\ref{sign}) and a two-moment bracket for the mean outbreak size (Corollary~\ref{bracket}).
+\end{itemize}
+
+\paragraph{What is not claimed.} The counterexample is an existence proof. Its graphs have astronomically many vertices (the construction needs chains of more than $10^4$ gadgets to make even a factor 100 directional difference) and a mixed interval of width about $2.5\times10^{-4}$ in the rate. It says nothing about the threshold behaviour of realistic contact networks. The degree-three result is proved only for identical people with exponential infectious periods and equal rates. The mixed regime requires the number of initial cases to grow more slowly than the number of communities in the construction, which Aldous's ``sufficiently slowly'' clause permits. The data sections use recorded contact structures and published simulation summaries, never observed infections; they test the mathematics, not any epidemiological prediction. We make no priority claim; the search record is described in Section~\ref{discussion}.
+
+\paragraph{How to read the paper.} Section~\ref{setup} states the model and the conjecture precisely. Sections~\ref{direction}--\ref{proof} build and prove the counterexample. Section~\ref{three} proves the degree-three boundary, Section~\ref{compact} treats the quantifier issue and the exact criterion, and Section~\ref{expand} the large-cut theorem. Readers interested in applications can go directly to Sections~\ref{mom}--\ref{data}, which are self-contained apart from the model of Section~\ref{setup}. Table~\ref{claims} lists every claim, its evidence and its scope. Table~\ref{notation} collects notation.
+
+\begin{table}[t]
+\centering\small
+\caption{Claims, how each is supported, and their scope.}\label{claims}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+Claim & Evidence & Scope and limits\\
+\midrule
+Prop.~\ref{literal}: printed Conjecture~1 fails & proof (path graphs, growing period scales) & refutes only the printed full-sequence form\\
+Thm.~\ref{neg}: persistent two-point limit & proof; exact rational connector values checked by two independent algorithms & 4-regular, homogeneous exponential model, $k\to\infty$, $k=o(\log n)$; existence at astronomical size\\
+Thm.~\ref{pos}: no mixed regime in max degree $\le3$ & proof & homogeneous exponential model only\\
+Prop.~\ref{defect}, Thm.~\ref{crit}: quantifiers in \cite{ald16}; exact criterion & proof & printed full-sequence form; subsequence form retained\\
+Thm.~\ref{expt}, Cor.~\ref{cact}: large cuts restore onset & proof & tree or cactus local limits plus disjoint-path condition\\
+Thm.~\ref{order}: moment requirement $D_j$ & proof; exhaustive check on all 1{,}099 labelled graphs with $\le5$ vertices & finite graphs, common transmissibility law, same probability to every neighbour\\
+Thm.~\ref{sign}, Prop.~\ref{reverse}: sign test & proof; interval certificates on a 40-setting grid & no calendar cap; uniform seed for strictness\\
+Cor.~\ref{bracket}: two-moment bracket & proof; exact check on 29 household topologies & mean final size, any fixed seed set\\
+Sections~\ref{corpus}--\ref{data}: data checks & exact and interval computation; replay from pinned public sources & recorded structures only; no infection outcomes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Main notation. Symbols used only inside one proof are defined there.}\label{notation}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+$n$, $k=k_n$ & number of people (vertices); number of initial cases, chosen uniformly without replacement\\
+$r$ & infection parameter (Aldous's $\theta$); in the homogeneous model, contact rate per edge with recovery rate one\\
+$Y_{n,k}(r)$ & fraction of people ever infected, including the $k$ initial cases\\
+$Y_n\gg_p0$ & $\lim_{a\downarrow0}\limsup_n\Prob(Y_n\le a)=0$ (bounded away from zero in probability)\\
+$P_v$ & transmissibility of $v$: conditional probability, given $v$'s infectious period, that a given contact transmits\\
+$p=\E P_v$ & marginal transmissibility ($T$ in much of the epidemic literature); $p=r/(1+r)$ in the homogeneous model\\
+$m_i=\E P_v^i$ & moments of transmissibility\\
+$H_d=\E[1-(1-P_v)^d]$ & probability of at least one transmission among $d$ specified contacts\\
+$u,z$; $B_j,A_j$ & extinction probabilities and survival probabilities on the four-regular tree, backward and forward (Section~\ref{setup})\\
+$G$ & probability that activation crosses between the two centres of the construction, eq.~\eqref{gate}\\
+$h_\pm$, $c_\pm=ph_\pm$ & crossing probabilities of the connector gadget in its two directions\\
+$\omega$ & amplification base $2/(c_+(1)+c_-(1))$\\
+$\ell$, $\kappa$, $m$ & gadgets per chain, chains per link, satellite blocks per side\\
+$r_L,r_R$ & ends of the mixed interval, roots of $\omega c_+=1$ and $\omega c_-=1$\\
+$\alpha,\pi$ & site and bond probabilities of the two-moment site--bond model: $\alpha=m_1^2/m_2$, $\pi=m_2/m_1$\\
+$D_j$ & moment requirement: largest number of a vertex's neighbours lying in $j$ components after deleting it\\
+$\tau=1/\gamma$; $c$ & mean infectious duration in rounds; matched constant daily transmission probability (sign test)\\
+$\Delta_d$ & change in $H_d$ from the constant to the peaked profile\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Model and conjecture}\label{setup}
+\subsection{Aldous's conjecture}
+Let $C'_{n,k}(\theta)$ be the number ever infected in an SIR epidemic on $n$ people started from $k$ uniformly chosen initial cases, and $Y_{n,k}=C'_{n,k}/n$. Aldous \cite[Section~4]{ald17} defines $\mathcal H_\beta^{(1)}$ as the distribution functions of densities $f$ on $(0,\infty)$ with mean one and $f(x)\le\beta e^{-x/\beta}$, and $\mathcal H_\beta$ as the laws of $cX$ with $X$ of law in $\mathcal H_\beta^{(1)}$ and $c>0$. The model has: an infectious period of law $\iota(v,\theta)\in\mathcal H_\beta$ for each person $v$, stochastically increasing in $\theta$; transmission from infectious $v$ to susceptible $y$ at rate $q_{vy}(\theta)$, where for each unordered pair the function $\theta\mapsto q_{vy}(\theta)$ is in $\mathcal H_\beta$ (as a distribution function) or is zero. The hypothesis is that for $k_n\to\infty$ sufficiently slowly and some $0<\theta_1<\theta_2<\infty$,
+\begin{equation}\label{end}
+\lim_n\E Y_{n,k_n}(\theta_1)=0,\qquad \lim_n\E Y_{n,k_n}(\theta_2)>0 .
+\end{equation}
+\begin{conjecture}[Aldous {\cite[Conjecture 1, p.~233]{ald17}}]\label{conj}
+Under these assumptions, with fixed $\beta$, there exist deterministic $\theta^*_n\in[\theta_1,\theta_2]$ such that, for all $k_n\to\infty$ sufficiently slowly and all fixed $\delta>0$,
+\begin{equation}\label{ald}
+Y_{n,k_n}(\theta^*_n-\delta)\to0\ \text{in probability},\qquad Y_{n,k_n}(\theta^*_n+\delta)\gg_p0 .
+\end{equation}
+\end{conjecture}
+``For all $k_n\to\infty$ sufficiently slowly'' means: there is an envelope $w_n\to\infty$ such that the statement holds for every $k_n\to\infty$ with $k_n\le w_n$. Only positive arguments of the rates are needed; we write $r$ for $\theta$ from now on. Sampling the seeds with replacement would change nothing below, since repeats have probability $o(1)$ when $k_n=o(\sqrt n)$.
+
+\subsection{The quantifier loophole}
+The conjecture asks for one centre sequence for the whole sequence of networks. If the networks alternate between two types with different onsets, no single centre can work, even though each type separately has a sharp onset. The next proposition makes this precise inside Aldous's class. It is a counterexample to the printed statement, but not an interesting one.
+
+\begin{proposition}[The printed statement fails]\label{literal}
+There are paths on $n$ vertices with symmetric contact rate $q(r)=1-e^{-r}$ on every edge and exponential infectious periods whose means depend on the vertex and increase with $r$, such that \eqref{end} holds with genuine limits at $\theta_1=1/2$, $\theta_2=4$ for every $k_n\to\infty$ with $k_n=o(n^{1/2}/\log n)$, but no deterministic $\theta^*_n$ satisfies Conjecture~\ref{conj}.
+\end{proposition}
+\begin{proof}
+Let $j(n)=2+\nu_2(n)$, where $\nu_2(n)$ counts the factors of two in $n$; every integer $j\ge2$ occurs for infinitely many $n$. Call the first $\lfloor n/j(n)\rfloor$ vertices fast, the others slow. Give a fast vertex an exponential period of mean $n^r$ and a slow vertex mean $n^{r/3}$. Exponential laws of any scale lie in $\mathcal H_\beta$, the means increase in $r$, and $q$ is the exponential distribution function. Given its period, a vertex transmits along each incident edge independently, and the arc from $v$ fails with probability $f_v=1/(1+q(r)\E T_v)$, independently across vertices. On compact $r$-intervals $f_v\asymp n^{-r}$ for fast and $n^{-r/3}$ for slow $v$.
+
+A seed reaches an interval. A run of $l$ consecutive rightward (or leftward) open arcs has probability at most $e^{-l\min_v f_v}$, and these arcs belong to distinct vertices. A union bound over the $n$ starting points gives: at $r=1/2$, every seed reaches $O(n^{1/2}\log n)$ vertices \wh; hence $\E Y_{n,k}(1/2)\to0$ when $k=o(n^{1/2}/\log n)$. At $r=4$ all $2(n-1)$ arcs are open \wh, so $Y=1$ \wh. At $r=3/2$ all arcs out of fast vertices are open \wh, so any seed among the fast vertices infects all of them. At $r=5/2$, open runs out of slow vertices have length $O(n^{5/6}\log n)$ \wh, uniformly in $j$, so $Y_{n,k}(5/2)\le 1/j(n)+O(kn^{-1/6}\log n)$ \wh.
+
+Suppose a centre $\theta_n^*$ and an envelope $w_n$ exist; put $k_n=\min(w_n,\lfloor\log n\rfloor)$. Fix $j$. Along the $n$ with $j(n)=j$, a uniform $k_n$-set misses the $s=\lfloor n/j\rfloor$ fast vertices with probability $\binom{n-s}{k_n}/\binom{n}{k_n}\le(1-s/n)^{k_n}\to0$, so $Y(3/2)\ge 1/j-1/n$ \wh. If $\theta^*_n\ge13/8$ infinitely often along these $n$, monotonicity gives $Y(\theta_n^*-1/8)\ge Y(3/2)$, contradicting the first part of \eqref{ald}. Hence $\theta^*_n<13/8$ eventually along each such subsequence. Choose increasing $n_j$ with $j(n_j)=j$ and $\theta^*_{n_j}<13/8$. Then $Y(\theta^*_{n_j}+1/2)\le Y(5/2)\to0$ in probability along $n_j$, contradicting the second part of \eqref{ald}.
+\end{proof}
+
+In this example every subsequence has a further subsequence on which the conclusion holds (with onset near $1$ when $j$ stays bounded and near $3$ when $j\to\infty$). So the natural repair is the following \emph{subsequence form}: every subsequence of networks has a further subsequence with deterministic centres satisfying \eqref{ald}. Theorem~\ref{crit} below shows that this form is true for independent bonds and in maximum degree three. Theorem~\ref{neg} shows that it is false in general, even with identical people and convergent profiles.
+
+\subsection{A homogeneous model inside Aldous's class}
+On each edge take the same Poisson contact rate $q(r)=1-e^{-r}$ in each direction, and give every person an independent exponential infectious period of mean $r/q(r)$. The mean is strictly increasing because $e^r>1+r$, and all contact processes are independent of the periods and of one another. Changing time units gives contact rate $r$ and recovery rate one. Every mean-normalised density involved is $e^{-x}\le\beta e^{-x/\beta}$ for any $\beta>1$, so the model lies in Aldous's class for every $\beta>1$.
+
+For mean-one exponential $T_v$ put $P_v=1-e^{-rT_v}$: given the periods, each contact of $v$ transmits independently with probability $P_v$, and the marginal probability is $p=\E P_v=r/(1+r)$. Open arcs from $v$ independently with probability $P_v$. The final infected set is the union of the sets reachable from the seeds along open arcs \cite{kenah,second,kuulasmaa}: contact delays are measured from the infection of their source, every realised transmission follows an open arc, and an open arc from an infected source reaches its target unless the target has already been infected. This gives couplings that are monotone in $r$ and in the seed set. At $r=1$, $P_v$ is uniform on $[0,1]$.
+
+On the four-regular tree two branching calculations matter. Let $u,z$ be the least solutions in $[0,1]$ of
+\[
+u=1-p+pu^3,\qquad z=\E(1-P_v+P_vz)^3 .
+\]
+Then $B_j=1-u^j$ is the probability that a root of degree $j$ is reached from infinitely far away (backward survival), and $A_j=1-\E(1-P_v+P_vz)^j$ the probability that it starts an infinite outbreak (forward survival). They differ because all outgoing contacts of a person share one recovery clock. Put
+\begin{equation}\label{gate}
+G=1-(1-B_3\,p\,A_3)^2 .
+\end{equation}
+In the construction, $G$ is the probability that activation passes across two edges joining two large communities: the sending endpoint must be reached from far away ($B_3$), the arc must open ($p$), and the receiving endpoint must start a large internal outbreak ($A_3$). At $r=1$, $u=(\sqrt5-1)/2$ and $z=\sqrt2-1$; all decimals below are rounded values of these closed forms.
+
+\begin{theorem}[Persistence at degree four]\label{neg}
+There are deterministic simple connected four-regular graphs on every sufficiently large $n$, converging locally to the four-regular tree, and constants
+\[
+ 0.99987<r_L<0.99988<1<1.00012<r_R<1.00013
+\]
+such that for every fixed $r>0$ and every $k=k_n\to\infty$ with $k=o(\log n)$ the following limits hold, where $J$ is Bernoulli with parameter $G(r)$.
+\[
+\begin{array}{c|c|c}
+ &\text{limit in law of }Y_{n,k}(r)&\lim_n\E Y_{n,1}(r)\\ \hline
+ 0<r\le r_L &0&0\\
+ r_L<r\le r_R &(B_4/2)J & A_4 B_4 G/4\\
+ r>r_R & B_4 & A_4 B_4 (1+G)/2
+\end{array}
+\]
+\end{theorem}
+\paragraph{Why this refutes the conjecture, in every form.} Hypothesis \eqref{end} holds with $\theta_1=0.9$, $\theta_2=1.1$ and genuine limits $0$ and $B_4(1.1)>0$, for every $k\to\infty$ with $k=o(\log n)$. Choose $a<b$ strictly inside $(r_L,r_R)$ and $0<\delta<(b-a)/2$. For every $n$, either $\theta^*_n-\delta\ge a$ or $\theta^*_n+\delta\le b$; one of the two happens infinitely often, along any given subsequence. In the first case $Y(\theta^*_n-\delta)\ge Y(a)$, which has a limiting atom at $B_4(a)/2>0$ of mass $G(a)>0$; in the second $Y(\theta^*_n+\delta)\le Y(b)$, which has a limiting atom at zero of mass $1-G(b)>0$. Either contradicts \eqref{ald}. This applies to every $k\to\infty$ below any proposed envelope (take the minimum of the envelope and $\sqrt{\log n}$), to centres chosen for one seed sequence, and along every subsequence, so the subsequence form also fails. Both the one-seed and many-seed mean profiles converge.
+
+\paragraph{Why a narrow bridge alone will not do.} If two large communities each sustain an epidemic, a growing number of uniform seeds will eventually start outbreaks in both, and the bridge then matters little; Aldous \cite[Section 3.2]{ald16} discusses two cliques joined by an edge. Instead we split each side into many communities (``satellites''), almost all unseeded. Infection can travel inwards on one side and outwards on the other. A random crossing between the two centres then decides whether the unseeded satellites on the receiving side are infected. Sections~\ref{direction} and~\ref{proof} show how symmetric contacts can achieve this. The construction also shows why seeding speed matters: if $k\gg m\log m$, where $m\sim\log n$ is the number of satellites per side, every satellite is seeded and the onset becomes deterministic near $r=1/2$.
+
+\section{How direction enters an undirected network}\label{direction}
+\subsection{Two triangles sharing an edge}
+On the graph with edges $st,sa,at,au,ut$ (the ``toast'' or diamond graph), the three simple paths from $s$ to $t$ have lengths one, two and three. Write $m_i=\E P_v^i$. In inclusion--exclusion over these paths, the sums of single and pairwise intersection probabilities are the same in both directions ($m_1+m_1^2+m_1^3$ and $m_2m_1+2m_2m_1^2$). The triple intersection uses two pairs of outgoing contacts in one direction and one triple in the other. Hence
+\begin{equation}\label{diamond}
+ \Prob(t\leadsto s)-\Prob(s\leadsto t)=m_1(m_1m_3-m_2^2).
+\end{equation}
+By the Cauchy--Schwarz inequality this is strictly positive whenever $P_v$ is non-constant given $P_v>0$. At $r=1$ the two probabilities are $29/48$ and $43/72$. A fixed infectious period at a common rate makes the gap vanish. McCulloch, Roberts and Laing \cite[Table 3]{toast} studied the same graph; the mean final counts from a degree-two and a degree-three seed implied by our calculation, $95/36$ and $137/48$, reproduce their rounded $2.64$ and $2.85$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small\sffamily,edge/.style={line width=.9pt,draw=ink!70},point/.style={circle,draw=teal,fill=teal!8,minimum size=6mm,inner sep=1pt},term/.style={circle,draw=rust,fill=rust!12,minimum size=6.5mm,inner sep=1pt,line width=1pt}]
+\begin{scope}
+\node[point](s) at (0,0){$s$};\node[point](a) at (1.4,.75){$a$};
+\node[point](u) at (2.8,0){$u$};\node[point](t) at (1.4,-.75){$t$};
+\draw[edge](s)--(t)--(a)--(s) (a)--(u)--(t);
+\node[align=center,font=\footnotesize\sffamily] at (1.4,-1.75){(a) diamond: $t\leadsto s$ is\\ more likely than $s\leadsto t$};
+\end{scope}
+\begin{scope}[xshift=6.3cm]
+\foreach \i/\ang in {0/180,1/128.6,2/77.1,3/25.7,4/-25.7,5/-77.1,6/-128.6}{\coordinate (v\i) at (\ang:1.55);}
+\foreach \a/\b in {0/4,0/5,0/6,1/3,1/4,1/5,1/6,2/3,2/4,2/5,2/6,3/5,4/6}{\draw[edge] (v\a)--(v\b);}
+\foreach \i in {1,2,4,5,6}{\node[point] at (v\i){\i};}
+\node[term] at (v0){0};\node[term] at (v3){3};
+\draw[edge,rust] (v0)--++(-.9,0) node[left,font=\footnotesize]{in};
+\draw[edge,rust] (v3)--++(.8,.25) node[right,font=\footnotesize]{out};
+\node[align=center,font=\footnotesize\sffamily] at (0,-2.25){(b) connector: $K_7$ minus triangle $012$,\\ 4-cycle $3456$ and edge $03$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two small graphs behind the directional effect. (a) On the diamond, three routes join $s$ and $t$; the event that all three work involves three outgoing contacts of one person in one direction but not the other, which gives \eqref{diamond}. (b) The seven-vertex connector. Terminals $0$ and $3$ (rust) have internal degree three and one external edge, so every vertex has degree four in the assembled graph. Crossing from $0$ to $3$ is slightly more likely than from $3$ to $0$: $22326/41472$ against $22319/41472$ at $r=1$.}\label{fig:gadgets}
+\end{figure}
+
+\subsection{A connector that preserves regularity}
+Take vertices $0,\ldots,6$ and delete from the complete graph the edges of the cycles $(0,1,2)$ and $(3,4,5,6)$ and the edge $03$ (Figure~\ref{fig:gadgets}b). The terminals $0,3$ have degree three and all other vertices degree four. Denote the probabilities of internal reach from $0$ to $3$ and in reverse by $h_+,h_-$. We need only the exact values
+\begin{equation}\label{frac}
+ h_+(1)=\frac{22326}{41472},\qquad h_-(1)=\frac{22319}{41472}.
+\end{equation}
+They follow from a short rational calculation. For disjoint $D,U$ let $Q(D,U)=\prod_{v\in D}(1+r|N(v)\cap U|)^{-1}$, the probability of no arc from $D$ to $U$. For source $x$ and target $y$, visit the sets $W$ containing $x$ but not $y$ in increasing size. The probabilities $f_x(W)$ that the reached set is exactly $W$ satisfy
+\begin{equation}\label{cut}
+ f_x(W)= Q(W,V\setminus W)
+  -\sum_{x\in S\subsetneq W} f_x(S)\, Q(W\setminus S,V\setminus W),
+ \qquad h_{xy}=1-\sum_{W} f_x(W).
+\end{equation}
+Indeed, on the event of no arc leaving $W$, the reached set is some $S\subseteq W$; the event that it is exactly $S$ uses only arcs with tails in $S$, which are independent of the arcs from $W\setminus S$. The recurrence also gives the identity
+\[
+ h_+-h_-=\frac{8r^8(3r^2+3r+1)}{(1+r)^6(1+2r)^4(1+3r)^3},
+\]
+which the supplement verifies at 25 rational arguments after clearing a denominator of degree 24 (each expanded term uses at most six different tails, each once, so $\prod_{j=1}^4(1+jr)^6$ suffices). We checked \eqref{frac}, the identity at three further rates, and the root brackets below with a separate exploration algorithm that branches on each vertex's outgoing choices once (Section~\ref{repro}).
+
+Join $\ell$ disjoint connectors in series by ordinary edges, always linking terminal $3$ to the next terminal $0$, and add one edge at each end to a distinct outside vertex. Conditional on the first external arc being open, the probability of traversal is exactly $c_\pm^\ell$, where $c_\pm=ph_\pm$. An internal crossing never uses an outgoing arc of the terminal it reaches, so the next edge has a fresh tail; distinct chains have disjoint internal randomness. Nothing here asserts independence between the two directions.
+
+Set $\omega=2/(c_+(1)+c_-(1))=165888/44645$. Let $r_L$ and $r_R$ be the roots of $\omega c_+=1$ and $\omega c_-=1$. Each product increases continuously and strictly from zero to $\omega>1$ as $r$ increases, and rational substitution brackets the roots as stated in Theorem~\ref{neg}. At $r=1$ the products are $44652/44645$ and $44638/44645$.
+
+\section{From small differences to a random macroscopic outcome}\label{proof}
+\subsection{The graph sequence}
+Take $m=\lfloor\log n\rfloor$ satellite blocks on each side, called left and right, and one central block per side. Put
+\[
+ \ell=\left\lfloor\frac{\log n}{10\log \omega}\right\rfloor,\qquad
+ \kappa=2\left\lfloor\frac{\omega^\ell}{2\ell^3}\right\rfloor .
+\]
+Each satellite is joined to its own centre by a \emph{link} consisting of $\kappa$ disjoint chains of $\ell$ connectors. The more probable direction ($+$) runs from left satellites to the left centre and from the right centre to right satellites. Two ordinary edges join the two centres (Figure~\ref{fig:construction}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small\sffamily,box/.style={draw=teal,fill=teal!5,minimum width=2.1cm,minimum height=8mm,rounded corners=2pt},strong/.style={very thick,teal,-{Stealth[length=2mm]}}]
+\node[box] (l) at (0,0) {Left centre};\node[box](r) at (4,0){Right centre};
+\foreach \y in {-1,0,1}{
+\node[box] (u) at (-4,\y){Satellite};
+\node[box] (v) at (8,\y){Satellite};
+\draw[strong](u.east)--(l.west);
+\draw[strong](r.east)--(v.west);}
+\draw[thick,rust] (1.08,.10)--(2.92,.10) (1.08,-.10)--(2.92,-.10);
+\node[rust,font=\footnotesize\sffamily,align=center] at (2,.62){two ordinary\\edges: crossing\\ with prob.\ $G$};
+\node[teal] at (-4,1.68){$m\approx\log n$ left blocks};
+\node[teal] at (8,1.68){$m\approx\log n$ right blocks};
+\end{tikzpicture}
+\caption{The construction for Theorem~\ref{neg}, drawn for the mixed interval $r_L<r\le r_R$. Each arrow stands for $\kappa$ undirected chains of $\ell$ connectors; arrows show the only direction in which some chain is traversed \wh. Seeds in left satellites activate the left centre. Whether the right side is infected depends on a local random event at the two central edges, of probability $G$. No contact rate favours either direction.}\label{fig:construction}
+\end{figure}
+
+Divide the remaining $n-14m\kappa\ell$ vertices as equally as possible among the $2m+2$ blocks, and write $N\sim n/(2m)$ for a block size. In each block give every external edge its own vertex, called a port. A port has internal degree three and one external edge; all other vertices have internal degree four. The number of ports is even, either $\kappa$ or $m\kappa+2$, and at most $N^{1/5}$ eventually. Use independent uniform pairings of internal half-edges, conditioning separately within each block on simplicity and connectivity; we later select deterministic realisations. All completed degrees are four. Centres and chains together occupy $O(n/m)+O(m\kappa\ell)=o(n)$ vertices, since $\kappa\le\omega^\ell\le n^{1/10}$.
+
+\subsection{Internal communication}
+The following estimates make precise the roles of the contacts at the ports, and give a direct proof that suitable graphs exist. The usual epidemic laws on random graphs \cite{jlw} motivate the tree probabilities, but we need simultaneous statements about many prescribed vertices and about the two central edges.
+
+In a block set $\Lambda=\lceil N^{2/3}\rceil$ and $\rho=\lfloor(\log_4 N)/10\rfloor$. Let $\mathcal A$ be the set of vertices that reach at least $\Lambda$ vertices internally (potential starting points of large internal outbreaks) and $\mathcal B$ the set of vertices reached internally from at least $\Lambda$ vertices (vertices with many potential sources), counting a vertex itself. A subscript $\rho$ replaces $\Lambda$ by $\rho$.
+
+\begin{lemma}\label{block}
+For each fixed $r>1/2$, the following hold simultaneously with probability tending to one over the graphs and the transmission marks.
+\begin{enumerate}[label=(\roman*)]
+\item In every block, every vertex of $\mathcal A$ reaches every vertex of $\mathcal B$. The fractions of vertices in these sets are $A_4+o(1)$ and $B_4+o(1)$, uniformly over blocks. The fractions in $\mathcal A_\rho\setminus\mathcal A$ and $\mathcal B_\rho\setminus\mathcal B$ are $o(1)$ uniformly.
+\item Among the $\kappa$ port pairs of each link, in each direction, at least $\eta\kappa$ have the departure port in $\mathcal B$ with its external outgoing arc open and the arrival port in $\mathcal A$. Here $\eta=\eta(r)>0$.
+\item At the four ports joining the two centres, membership in each large set agrees with its $\rho$ version. Their internal radius-$\rho$ neighbourhoods are disjoint trees containing no other ports. The $\rho$ tests use disjoint sets of marks across the four neighbourhoods; no independence is asserted between different tests at the same vertex. For any one direction the departure test for $\mathcal B_\rho$, the crossing arc and the arrival test for $\mathcal A_\rho$ are independent, with probabilities tending to $B_3$, $p$ and $A_3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Pairing estimates.} First work without conditioning. The probability of simplicity stays bounded below: count loops and unordered pairs of parallel edges. With $M=\sum d_i$ half-edges and $\sum d_i(d_i-1)/M\to3$, the limiting means are $3/2$ and $9/4$. Joint factorial moments converge to those of independent Poisson variables, since a specified set of $e$ disjoint stub pairs has probability $\prod_{j=1}^e(M-2j+1)^{-1}$; vertex-disjoint choices give products of the means (a loop uses $\binom{d_i}2$ choices and a double edge $2\binom{d_i}2\binom{d_j}2$), while overlapping distinct patterns have more edges than vertices in some component and contribute $O(N^{-1})$ to each fixed moment. So the simplicity probability tends to $e^{-15/4}$.
+
+Connectivity holds \wh. An $s$-set with $d$ stubs, $s\le N/2$, is isolated with probability zero for odd $d$ and $\binom{M/2}{d/2}/\binom Md$ otherwise. For small $s/N$, sequential pairing bounds this by $(4s/(3N))^{3s/2}$; after multiplying by $\binom Ns$ the sum up to $\epsilon N$ tends to zero for small fixed $\epsilon$ by geometric domination. For $\epsilon N\le s\le N/2$, $d/M=s/N+o(1)$ uniformly, and Stirling's formula gives a logarithmic union bound $-N\mathcal E(s/N)+o(N)$ at each size, where $\mathcal E$ is the binary entropy in nats. Hence each failure estimate below, proved without conditioning, transfers to the conditioned pairing at the cost of the constant factor $e^{15/4}+o(1)$; we apply union bounds after this transfer.
+
+\emph{Exploration.} Before pairing, mark outgoing stubs open or closed using the shared period of their vertex. In a forward search, put the open stubs of the root in a queue, pair one queued stub at a time with a uniform unpaired partner, and at a newly reached vertex add its remaining open stubs; remove a queued partner if it is encountered. In a reverse search, queue all remaining stubs of a reached vertex and follow a partner to its vertex only if the partner points back along an open arc; an unreached vertex is admitted even on a repeat encounter. An already paired incident edge cannot hide a new predecessor, since its other endpoint was reached when it was tested. Given the search history (pairings and marks revealed so far), the remaining pairing is a uniform matching of the unpaired stubs. A vertex is fresh if never previously encountered, even as a failed partner. A previously encountered vertex can have biased remaining marks; for such encounters we use only the worst-case increment bound below.
+
+Stop at exhaustion or when $\Lambda$ vertices are reached; at most $4\Lambda$ pairings occur. Given the past, the partner is a fresh vertex of degree four with probability $1-O((\Lambda+N^{1/5})/N)$, and then the expected queue increment is $3p-1>0$ in both searches. Every increment lies in $[-2,2]$. Hence the conditional drift is at least a fixed $\gamma_0>0$ for large $N$, whatever the past. Extending increments deterministically by $\gamma_0$ after stopping, the bounded-difference martingale inequality for the centred increments gives
+\[
+ \Prob(\text{at least }\rho\text{ but fewer than }\Lambda\text{ reached})\le
+ \sum_{i\ge\rho-1} e^{-c_1 i}
+\]
+for some $c_1>0$, because exhaustion then occurs at a step $i\ge\rho-1$ with an empty queue. The same argument bounds the probability of reaching $\Lambda$ with fewer than $\gamma_0\Lambda/3$ queued stubs by $e^{-c_1\Lambda}$, small enough for a union bound over all roots.
+
+Stop a forward search from $x\in\mathcal A$ with at least $\gamma_0\Lambda/3$ unpaired open stubs. If $y\in\mathcal B$ is not reachable from $x$, a reverse search from $y$ must complete at least $\Lambda-1$ pairings without touching those stubs. All edges exposed by the forward search have both ends inside its reached set; a reverse search outside it can meet closed stubs there but cannot follow them. As the remaining matching is uniform, the avoidance probability is at most $\exp[-\gamma_0\Lambda(\Lambda-1)/(12N)]$, which is $\exp(-\Omega(N^{1/3}))$. Summing over the $O(N^2)$ ordered pairs proves the reach assertion.
+
+\emph{Local tests.} Exposing one or two specified radius-$\rho$ neighbourhoods costs $O(4^\rho)$ pairings. The probability of a collision, an intersection or another port is $O((4^{2\rho}+4^\rho N^{1/5})/N)$, excluding designated roots from the count of unwanted ports except when encountered again. On a clean tree a backward edge works with probability $p$ independently across predecessors, since the predecessors are distinct tails; in the forward direction a newly reached vertex has, conditional on its own $P_v$, three independent opportunities. The probabilities of reaching size $\rho$ converge to the tree survival probabilities $B_j,A_j$ for root degree $j$, as the events of reaching size $\rho$ decrease to survival. The backward test never uses outgoing marks of its root. The forward and backward survival probabilities are positive for $3p>1$, i.e.\ $r>1/2$, by their generating functions.
+
+For uniformity over blocks, compare the indicators at ordinary roots with their deterministic tree means at size $\rho$. The second moment of the centred empirical average is at most a constant times the collision bound above plus $O(1/N)$, using two distinct roots. For matched port pairs the same calculation uses two roots per block and adds $O(1/\kappa)$; its mean on clean neighbourhoods tends to $B_3pA_3>0$, where the factor $p$ is the departure port's external arc, which uses the port's own mark and is independent of the event that the port is reached. Markov's inequality and the exhaustion bound replace the $\rho$ tests by the $\Lambda$ tests in all these averages. The bounds decay as powers of $N$ for fixed $r$, which absorbs the union over the $O(\log n)$ blocks and links. At the four central ports take a direct union bound; conditional on clean, disjoint neighbourhoods the independence statement in (iii) follows from the disjoint sets of marks used.
+\end{proof}
+
+\subsection{Completion of the proof of Theorem~\ref{neg}}
+\paragraph{Fixing graphs before the epidemic.}
+Apply Lemma~\ref{block} at the countably many rational rates above $1/2$ and at $r_L,r_R$. For any fixed finite list of these rates and fixed tolerances for the empirical fractions, the sum of the conditional failure probabilities given the graph tends to zero in expectation. Include among the graph errors the fraction of roots without a regular tree ball of radius $\rho$ (ports count as exceptions), and require the central neighbourhoods to be clean; the same collision estimates make these errors vanish. For successive lists of length $i$ and tolerance $1/i$, choose increasing cutoffs in $n$ beyond which the expected total error is below $1/i$, and between cutoffs select deterministic graphs with at most that error. This gives the stated local limit, because the chains occupy $o(n)$ vertices and degrees are bounded. From now on all probabilities are over transmission marks and seeds on these fixed graphs, and only local tests in disjoint clean neighbourhoods are treated as independent.
+
+\paragraph{Which directions work.}
+If $\omega c_\pm\le1$, the probability that any of the $2m\kappa$ chains is traversed in that direction is at most $2m\kappa c_\pm^\ell=O(m/\ell^3)=o(1)$, even ignoring the first outgoing arc; this covers equality. If $\omega c_\pm>1$, condition on all block marks, including outgoing stubs. Lemma~\ref{block}(ii) and independence of chain interiors bound the probability that some link lacks a directed path from $\mathcal B$ to $\mathcal A$ in that direction by
+\[
+ o(1)+2m\exp(-\eta \kappa c_\pm^\ell)=o(1),
+\]
+since $\kappa c_\pm^\ell$ grows as a positive power of $n$ divided by $O(\ell^3)$. No conditioning on traversal in the other direction is needed. Below $r_L$ the absence of traversals follows by monotonicity from $r_L$.
+
+\paragraph{How many people a block contributes.}
+Call a block activated if some member of $\mathcal A$ has been reached. An activated block contributes at least $|\mathcal B|$ by Lemma~\ref{block}(i). In any block every reached vertex outside $\mathcal B_\rho$ is within internal distance $\rho$ of a seed or a port (follow a path from its last entry into the block), and there are at most $O((k+N^{1/5})4^\rho)=o(N)$ such vertices per block. Hence an activated block contributes $(B_4+o(1))N$ and no block contributes more. An entry outside $\mathcal A$ reaches fewer than $\Lambda$ vertices internally; an entry outside $\mathcal A_\rho$ reaches fewer than $\rho$ and, at a central port, no other port. These statements use the lemma at rates at least $r_L$.
+
+\paragraph{Crossing between centres.}
+Suppose the left centre is activated and no right seed has a path to the right centre. On either central edge, three tests are sufficient for transmission of activation: the left endpoint is in $\mathcal B$, the left-to-right arc is open, and the right endpoint is in $\mathcal A$. Except with probability $o(1)$ they are also necessary for at least one of the two edges to transmit activation. To see this, consider the first successful passage along a simple path. A left endpoint outside $\mathcal B_\rho$ cannot be reached internally from any other port; a right endpoint outside $\mathcal A_\rho$ cannot reach any other port or start a large internal outbreak. The centres contain no seed \wh. Before the right centre activates, failed entries cannot supply a route back through the other central edge. The $\rho$ and $\Lambda$ tests agree at the four endpoints. Thus, on events of probability $1-o(1)$, activation passes exactly when at least one of the two triples of tests succeeds, and the probability of that local event tends to $G$ in \eqref{gate} by Lemma~\ref{block}(iii). This is an unconditional estimate and needs no independence between activation of the left side and the exact large-set tests. The same holds with the sides exchanged.
+
+\paragraph{Counting blocks.}
+For $k=o(m)$ the probability of any seed in a chain or a centre is $o(1)$, and at most $k$ satellites contain seeds. With no working direction the seeds are confined to their own blocks, so $Y_{n,k}\to0$. In the mixed interval, a diverging number of uniform seeds hits $\mathcal A$ in some left satellite \wh, since these sets have limiting total fraction $A_4/2>0$; activation then reaches the left centre. Right seeds cannot reach the right centre. If the central passage succeeds, every right satellite is activated; otherwise only seeded satellites contribute, at most $O(k/m)=o(1)$ in total. If $E_n$ denotes success of at least one of the two central triples,
+\[
+ Y_{n,k}(r)-\tfrac12 B_4\mathbf{1}_{E_n}\to0
+ \quad\text{in probability}\qquad (r_L<r\le r_R).
+\]
+With both directions working, the seeds activate each side without a central crossing and the limit is $B_4$.
+
+For one seed, its side is asymptotically uniform. With probability tending to one it lies farther than $\rho$ from every port and outside $\mathcal A_\rho\setminus\mathcal A$, so within its block it activates with probability tending to $A_4$ and otherwise cannot leave. Conditional on all marks, the probability of choosing an activating seed on a given side is $A_4/2+o(1)$ in probability, which can be combined with the local central test. In the mixed interval only a left seed followed by a central crossing contributes positive limiting mass; with both directions working the seed's own side contributes $B_4/2$ upon activation and the other side does so upon a crossing. This gives the last column.
+
+Finally, the tree survival probabilities are continuous above $1/2$, being given by the smaller fixed points of strictly convex generating functions. Monotonicity between rational arguments extends the distributional conclusions to every interior rate (squeeze expectations of bounded continuous increasing tests); the boundary rates $r_L,r_R$ were included separately. This proves Theorem~\ref{neg}.\hfill$\square$
+
+\subsection{Magnitude and interpretation}
+At $r=1$, $B_4=0.854102$, $A_4=0.662742$ and $G=0.397437$. With many seeds the limiting mean fraction is $B_4G/2=0.169726$, far from both possible limiting outcomes $0$ and $B_4/2=0.42705$. A single uniform seed gives mean $0.056242$. The local branching mean $3p=1.5$ is the same in all but a vanishing fraction of neighbourhoods and cannot determine the global outcome.
+
+The mixed interval has width about $0.000247$ in the rate. At equal rates it takes $14{,}686$ connectors in series for the ratio of traversal probabilities to exceed $100$, and $\omega^\ell$ alone at that length exceeds $10^{8371}$. The result is a worst-case statement about a universal claim. Neither the size nor the arrangement of the graphs is a proposal for a human contact network; Section~\ref{data} measures the directional effect at observed household sizes.
+
+\section{Why maximum degree three is different}\label{three}
+\begin{theorem}[Separation up to degree three]\label{pos}
+In the homogeneous model of Section~\ref{setup}, on any sequence of graphs of maximum degree at most three, let $k_n\to\infty$ with $k_n\le n$. For rates $r_n,s_n$ in a compact subinterval of $(0,\infty)$ with $\inf_n(s_n-r_n)>0$,
+\[
+ \liminf_n \E Y_{n,k_n}(r_n)>0 \quad\Longrightarrow\quad Y_{n,k_n}(s_n)\gg_p0 .
+\]
+\end{theorem}
+Consequently, in this model the persistent mixed regime of Theorem~\ref{neg} needs maximum degree at least four. With Theorem~\ref{crit} below, \eqref{end} implies \eqref{ald} up to degree three whenever the one-seed mean profiles converge, and the subsequence form always holds. The theorem says nothing about heterogeneous periods or rates, where the bond parameter of an edge would depend on its direction.
+
+We first give a product-measure estimate that applies to statistics other than the largest component and allows different opening probabilities across coordinates.
+
+\begin{lemma}\label{loglemma}
+Let finitely many independent bits have differentiable increasing probabilities $q_i(x)$ on $[r,t]$, with $q_i(1-q_i)\le M q_i'$ there. Suppose $F>0$ increases with the bits and opening any one bit multiplies $F$ by at most $B$. For $0<\delta<c$,
+\[
+ \Prob_r(F\ge cn)\,\Prob_t(F\le\delta n)
+ \le \frac{M\log B}{(t-r)\log(c/\delta)}.
+\]
+\end{lemma}
+\begin{proof}
+Clamp $\log(F/(\delta n))$ to $[0,\Gamma]$, where $\Gamma=\log(c/\delta)$, and call the result $Z$. Write $\Delta_i$ for the difference between forcing bit $i$ open and closed. Since $0\le\Delta_i Z\le\log B$, the Efron--Stein inequality and the Russo--Margulis formula for the finite product law \cite{russo} give
+\[
+ \var_x Z\le\sum_i q_i(1-q_i)\E_x(\Delta_i Z)^2
+ \le M\log B\sum_i q_i'\E_x\Delta_i Z
+ = M\log B\,\frac{d}{dx}\E_x Z .
+\]
+Two independent copies give $\var_x Z\ge \Gamma^2\Prob_x(Z=0)\Prob_x(Z=\Gamma)$. By monotonicity this product is at least the product in the statement throughout $[r,t]$. Integrating over $[r,t]$ and using $0\le\E_x Z\le \Gamma$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pos}]
+Write $k=k_n$. It suffices to treat $k=o(n)$: if the conclusion failed, some subsequence would have non-vanishing probability of $Y_{n,k}(s_n)$ falling below thresholds tending to zero, and since $Y_{n,k}\ge k/n$ that subsequence has $k/n\to0$.
+
+\paragraph{Exploration.}
+When a reached non-seed is processed, none of its outgoing variables has been exposed: earlier tests involving it were incoming tests decided by other vertices' variables. Its infecting neighbour is already reached, so at most two of its neighbours remain unreached and at most two outgoing trials matter. Each succeeds with probability $p=r/(1+r)$ and both succeed with probability
+\[
+ 1-\frac{2}{1+r}+\frac{1}{1+2r}=\frac{2p^2}{1+p}.
+\]
+So the joint law of these (at most two) trials is exactly that of an open \emph{site} at the transmitting vertex together with a separate open \emph{bond} to each target, with independent probabilities
+\[
+ \alpha(r)=\frac{1+p}{2},\qquad \pi(r)=\frac{2p}{1+p},
+\]
+since $\alpha\pi=p$ and $\alpha\pi^2=2p^2/(1+p)$. These are the two-moment parameters $m_1^2/m_2$ and $m_2/m_1$ of Section~\ref{mom}. Explore the final infected set in queue order, testing only edges to vertices still unreached. Each undirected edge is tested at most once, so one independent bond per edge suffices; a closed site can be reached but does not transmit. A previously failed edge never needs a later test in the reverse direction, since its source is already reached; so the exploration transitions match inductively. The representation does not extend to three trials (at $r=1$ the three-success probability is $1/4$, whereas $\alpha\pi^3=2/9$), which is why seeds keep their original law.
+
+\paragraph{A statistic for many seeds.}
+Draw independent sites and bonds everywhere, including auxiliary sites at the seeds. Join open sites by open bonds, counting each closed site as a singleton. For the resulting components $\mathcal C$ put
+\[
+ f(x)=x\min\{kx/n,1\},\qquad F=\sum_{\mathcal C} f(|\mathcal C|).
+\]
+Opening a site or a bond merges at most four components. For $S=\sum_{i=1}^{j} x_i$, monotonicity of $f(x)/x$ gives $\sum_i f(x_i)\le f(S)$; conversely $f(x_i)\ge (x_i/S)^2 f(S)$, so the Cauchy--Schwarz inequality gives $\sum_i f(x_i)\ge f(S)/j$. Hence opening one bit multiplies $F$ by at most $4$, and Lemma~\ref{loglemma} applies with $B=4$ and a common finite $M$ on the compact rate interval, since $\alpha',\pi'>0$.
+
+Every infected vertex is a seed, a neighbour of a seed, or in the closed neighbourhood of a component meeting the closed neighbourhood of the seeds: follow a transmission path from its last seed; all internal non-seeds transmit, so they lie in one open component adjacent to that seed. With seed set $\mathcal S$ and $N[\mathcal C]$ the closed neighbourhood of $\mathcal C$ in the graph, this gives the deterministic bound $|\mathcal I|\le 4k+\sum_{\mathcal C}|N[\mathcal C]|\,\mathbf 1\{\mathcal S\cap N[\mathcal C]\ne\varnothing\}$ for the infected set $\mathcal I$. The auxiliary sites and bonds can be sampled independently of $\mathcal S$, and for $|\mathcal C|=x$ we have $|N[\mathcal C]|\le4x$ and $|N[\mathcal C]|\,\Prob(\mathcal S\cap N[\mathcal C]\ne\varnothing\mid\text{sites, bonds})\le 4x\min\{4kx/n,1\}\le16f(x)$. Hence
+\[
+ n\E Y_{n,k}(r)\le 4k+16\E_r F .
+\]
+The assumption and $F\le n$ give constants $c,\eta>0$ with $\Prob_{r_n}(F\ge cn)\ge\eta$ eventually. Set $t_n=(r_n+s_n)/2$. Lemma~\ref{loglemma}, with $\delta\downarrow0$, gives $F/n\gg_p0$ at $t_n$.
+
+\paragraph{Transfer back to the epidemic.}
+At $s_n$, first draw the original epidemic trials, then independently mark vertices as seeds with probability $\zeta=k/(2n)$. Call a marked seed successful when all three of its outgoing trials succeed; for a vertex of degree below three, add independent dummy contacts of rate $s_n$ compared with the same recovery period $T_v$. Conditional on being marked, success has probability $h_\star=\E(1-e^{-s_nT_v})^3=6s_n^3/((1+s_n)(1+2s_n)(1+3s_n))\ge h_0>0$ on the compact rate interval. Suppress all transmissions from unsuccessful seeds. In the exploration declare successful seeds active, unsuccessful seeds inactive, and non-seeds active according to their site bits. These indicators are independent with common probability
+\[
+ \alpha_*=(1-\zeta)\alpha(s_n)+\zeta h_\star\ge \alpha(t_n)
+\]
+eventually, by the uniform rate gap and $\zeta=o(1)$. Give all edges independent bonds of parameter $\pi(s_n)\ge\pi(t_n)$. Every active component containing a successful seed is reached, since a successful seed transmits to all neighbours. This coupling uses the exploration law only at non-seeds, and suppressing seed transmissions can only reduce the reached set.
+
+The statistic $F_*$ for these sites and bonds stochastically dominates $F$ at $t_n$. Conditional on the active indicators and bonds, successful labels on active vertices are independent with probability $w=\zeta h_\star/\alpha_*\ge h_0 k/(2n)$. Let $\Xi$ be the total size of active components hit by these labels. A component of size $x$ is hit with probability $1-(1-w)^x\ge (1-e^{-h_0/2})\min\{kx/n,1\}$, and inactive singletons contribute at most $k$ to $F_*$. Thus, conditionally,
+\[
+ \E(\Xi\mid\text{sites, bonds})\ge (1-e^{-h_0/2})(F_*-k),\qquad
+ \var(\Xi\mid\text{sites, bonds})\le\sum_{\mathcal C\ \mathrm{active}} |\mathcal C|^2 e^{-w|\mathcal C|}
+ \le \frac{n}{ew}.
+\]
+Since $k\to\infty$, the conditional standard deviation is $o(n)$ and Chebyshev's inequality gives $\Xi/n\gg_p0$. This comparison is in law conditional on the set of marked seeds, using a fresh exploration representation for that set; it does not couple site representations for different seed sets. Returning to the original trials: \wh{} at most $k$ vertices are marked; using only the marks and fresh randomness, extend them uniformly to a $k$-set on this event and otherwise take a fresh uniform $k$-set. The result is uniform and independent of the epidemic trials, and monotonicity in the seed set transfers the bound to $Y_{n,k}(s_n)$.
+\end{proof}
+
+\section{Quantifiers and an exact criterion}\label{compact}
+The distinction between a two-rate implication and a full-sequence centre matters even for independent bonds, and the earlier bond result motivates the conjecture.
+
+\subsection{The full-sequence bond statement}
+Aldous \cite[Proposition 1.1]{ald16} (Proposition~1 in the arXiv version) takes independent exponential edge clocks of arbitrary positive rates on connected graphs. Let $C_n(t)$ be the size of the largest open component and $T_n(w)$ the first time it reaches $n/w$. Assume vanishing mean fraction at $t_1$ and positive lower limit of the mean fraction at $t_2$. The printed statement asserts deterministic $\tau_n\in[t_1,t_2]$ such that $T_n(w_n)-\tau_n\to0$ in probability for every sequence $w_n\uparrow\infty$ sufficiently slowly. We read ``sufficiently slowly'' in the usual way, as for Conjecture~\ref{conj}: there is one envelope $w^*_n\uparrow\infty$ such that the conclusion holds for every $w_n\uparrow\infty$ with $w_n\le w_n^*$.
+
+\begin{proposition}\label{defect}
+The full-sequence statement with these quantifiers is false. The same issue affects the susceptible--infectious formulation in \cite[Proposition 2.1]{ald17}.
+\end{proposition}
+\begin{proof}
+Let $j(n)=2+\nu_2(n)$ as in Proposition~\ref{literal}. On a path of $n$ vertices give the edges within the first $\lfloor n/j(n)\rfloor$ vertices rate $\log n$ and all other edges rate $(\log n)/3$. At $t=1/2$ a union bound over runs gives $C_n=O(\sqrt n\log n)$ \wh. At $t=4$ all edges are open \wh. At $t=3/2$ the first segment is connected \wh. At $t=5/2$ the longest run of open slow edges is $O(n^{5/6}\log n)$ \wh, since a run of $l$ edges of individual failure probability $q$ occurs somewhere with probability at most $ne^{-ql}$. So the hypotheses hold with $t_1=1/2$, $t_2=4$.
+
+Suppose a centre and an envelope $w^*$ existed; take $w_n=w_n^*$. For each fixed $j$, along the $n$ with $j(n)=j$, eventually $w_n\ge j$ and the first segment gives $T_n(w_n)\le3/2$ \wh, so $\tau_n\le7/4$ eventually along that subsequence. Pick increasing $n_j$ with $j(n_j)=j$, $\tau_{n_j}\le7/4$ and $w^*_{n_j}\ge\sqrt j$. Put $w_n=\min\{w_n^*,\sqrt j\}$ for $n_{j-1}<n\le n_j$; both constituents are nondecreasing and divergent, so $w_n$ is an admissible sequence below the envelope, and $w_{n_j}=\sqrt j$. At $n_j$ the largest fraction at time $5/2$ is at most $1/j+O(n_j^{-1/6}\log n_j)<1/\sqrt j$ \wh, since $j=O(\log n_j)$. So the hitting time $T_{n_j}(w_{n_j})$ exceeds $5/2$, contradicting convergence to $\tau_{n_j}\le7/4$.
+
+For the epidemic version, uniform seeds hit the first segment \wh{} for each fixed $j$ at time $3/2$, so a centre must again be at most $7/4$ eventually along each such subsequence (test a fixed offset below $1/4$). Along $n_j$ choose diverging seed counts at most $\sqrt j$ by the same staircase, also capped by $\log n$ and the claimed envelope. At time $5/2$ their combined reach is at most $kC_n/n=o_{\Prob}(1)$ as a fraction, contradicting the upper demand at offset $1/2$. The endpoint conditions hold for every $k\to\infty$ up to $\log n$.
+\end{proof}
+
+The example does not contradict the weaker statement that every subsequence has a further subsequence on which a centre and envelope exist: each subsequence has a further one with $j$ fixed or $j\to\infty$, with onset at $1$ or $3$ respectively in these units. A centre allowed to depend on the envelope $w_n$ would also work; the issue is the order of the quantifiers. In the compactness step of \cite[Section 2.3]{ald16}, writing $\mathsf P(I,w^*)$ for ``a working envelope $w^*$ and centre exist along the infinite index set $I$'', the passage from subsequences to the full sequence would need
+\[
+ [\forall I\ \exists J\subseteq I\ \exists w_J^*\ \mathsf P(J,w_J^*)]
+ \quad\Longrightarrow\quad
+ [\exists w^*\ \mathsf P(\mathbb N,w^*)],
+\]
+which the path example refutes. This point is independent of the directional effect of Theorem~\ref{neg}, which survives restriction to any subsequence.
+
+\subsection{An exact criterion}
+Let $I=[l,h]\subset(0,\infty)$ be the endpoint interval. Use $g_n(t)=\E Y_{n,1}(t)$ in the setting of Theorem~\ref{pos}, or $g_n(t)=\E C_n(t)/n$ for independent exponential bonds of arbitrary positive rates. Fix a countable dense set $\mathcal Q\subset I$ containing both endpoints. In the compact metric space $[0,1]^{\mathcal Q}$ let $\mathcal L$ be the set of subsequential limits of $g_n|_{\mathcal Q}$, and for $g\in\mathcal L$ put
+\[
+ \sigma(g)=\inf\{q\in \mathcal Q:g(q)>0\}.
+\]
+The endpoint assumptions imply $g(l)=0$ and $g(h)>0$. In the epidemic case this uses $g_n\le \E Y_{n,k}\le k g_n$ from the union representation: if $g_n(h)$ tended to zero along a subsequence, a $k$ diverging slowly enough (built from successive finite plateaux, as in Proposition~\ref{defect}) would make $kg_n(h)\to0$ there, violating \eqref{end}.
+
+\begin{theorem}\label{crit}
+Under the respective endpoint assumptions, the full-sequence conclusion \eqref{ald} in maximum degree three (homogeneous model), or the bond hitting-time conclusion above, holds if and only if $\sigma$ is continuous on $\mathcal L$. In particular convergence of the profile on $\mathcal Q$ suffices. Every subsequence has a further subsequence on which the conclusion holds.
+\end{theorem}
+\begin{proof}
+In either setting a proposed centre $t_n$ must satisfy, at every fixed positive offset,
+\begin{equation}\label{prof}
+ g_n(t_n-\delta)\to0,\qquad \liminf_n g_n(t_n+\delta)>0 .
+\end{equation}
+For epidemics use the same union bound and slow diagonal argument. For bonds the lower side follows by testing the given envelope and boundedness; on the upper side, if the mean fraction vanished along a subsequence, a slower divergent $w_n$ with $w_n g_n(t_n+\delta)\to0$ there and Markov's inequality contradict the claimed hitting time.
+
+Conversely, below the centre \eqref{prof} permits a single diverging envelope such that the lower-side mean multiplied by it still tends to zero at every fixed offset: for offsets $1/i$ use successive cutoffs ensuring bounds $1/q^2$ for the first $q$ offsets and envelope $q$ between cutoffs; monotonicity handles other offsets. Then apply the union bound or Markov's inequality. Above the centre use \eqref{prof} at offset $\delta/2$. For epidemics apply Theorem~\ref{pos}. For bonds apply Lemma~\ref{loglemma} to $C_n$ with $B=2$: for a clock of rate $w$, $q=1-e^{-wt}$ gives $q(1-q)/q'\le t$. So at offset $\delta$ the largest fraction is bounded away from zero in probability and exceeds $1/w_n$ \wh{} for every divergent $w_n$. These two bounds give the required convergence of hitting times.
+
+It remains to characterise \eqref{prof}. Along any joint subsequential limit $(g,t)$ of profiles and centres, \eqref{prof} forces $g(q)=0$ for $q<t$ and $g(q)>0$ for $q>t$, so $t=\sigma(g)$, also at the endpoints. The joint limit set is compact and projects onto $\mathcal L$, so the graph of $\sigma$ is closed and $\sigma$ is continuous. Conversely, choose a nearest $g_n^*\in\mathcal L$ to each restricted profile in a product metric; the distances tend to zero by compactness. Set $t_n=\sigma(g_n^*)$. Continuity forces every joint limit to be $(g,\sigma(g))$. A violation of either part of \eqref{prof} has a witnessing subsequence with a joint limit; choosing a point of $\mathcal Q$ strictly between the limiting centre and the offending offset (an endpoint if the offset leaves $I$), monotonicity contradicts the definition of $\sigma$ and the endpoint conditions. Compactness gives the final statement.
+\end{proof}
+In the path example, subsequences with fixed $j$ have an early onset whose mass vanishes as $j$ grows, so their limiting profiles have a later onset: $\sigma$ is discontinuous exactly where the diagonal matters.
+
+\section{What restores a threshold in higher degree}\label{expand}
+The counterexample has a regular tree as its local limit, but its two halves communicate through two edges. The next theorem covers graphs with many disjoint connections across large sets. It allows unbounded degrees and arbitrary dependence between the outgoing contacts of one vertex.
+
+Let deterministic graphs carry vertex marks $p_v\in[0,1]$. Each vertex selects a random subset of its neighbours as its outgoing targets, independently across vertices; each neighbour of $v$ is selected with marginal probability $p_v$, with no further assumption on the joint law at $v$. Seeds are uniform. Assume:
+\begin{enumerate}[label=(\roman*)]
+\item the neighbourhood of a uniform vertex converges in law at every fixed radius, including marks, to a random rooted locally finite tree $(\mathcal T,o)$ with strictly positive marks almost surely;
+\item for each $0<\epsilon<1/2$ there are $c_0>0$ and finite $d_0$ such that any two disjoint sets of at least $\epsilon n$ vertices are joined by at least $c_0 n$ mutually vertex-disjoint paths of at most $d_0$ edges, for all large $n$.
+\end{enumerate}
+For example, in bounded degree a linear edge boundary for every set of size between $\epsilon n$ and $n/2$, for every fixed $\epsilon>0$, suffices: a separator between two such sets must have linear size (apply expansion at $\epsilon/2$ after removing it), and Menger's theorem gives linearly many disjoint paths, at least half of bounded length.
+
+On the limit tree retain each non-root vertex independently with probability $tp_v$ given the marks, keeping the root. Let $S(t)$ be the probability, averaged over the tree, that the root lies in an infinite retained component.
+\begin{theorem}[Large cuts and the local tree]\label{expt}
+For $k\to\infty$, $k=o(n)$, let $Y$ be the fraction reached under these selections. For every $\delta>0$,
+\[
+ \Prob\{S(1-)-\delta\le Y\le S(1)+\delta\}\to1 .
+\]
+In particular, at continuity points the limiting fraction depends only on the marginal marks. With common mark $p$ on graphs converging to the four-regular tree, the limit is $B_4$ for every $p\in(0,1)$, including $p=1/3$.
+\end{theorem}
+\begin{proof}
+\emph{Local upper bound.} For any fixed radius $R$, a reached vertex either has a seed in its $R$-ball or has a directed path in that ball from the boundary to itself. The first fraction tends to zero in mean by tightness of ball sizes and $k/n\to0$. Except on a vanishing fraction the ball is a tree, and each potential predecessor then needs one specified outgoing arc towards the root. The second fraction converges in probability to the corresponding tree probability: its expectation converges by marked local convergence (on each finite tree the probability is a continuous polynomial in the marks), and its variance tends to zero because two independent uniform vertices have disjoint $R$-balls \wh. Letting $R\to\infty$ gives the upper bound and $\E(Y-S(1))_+\to0$.
+
+\emph{A comparison for the mean.} Replace the choice at each vertex, one at a time, by selecting all neighbours with probability $p_v$ and none otherwise. This can only decrease the probability of reaching any fixed target from a given seed set: with all other choices fixed, success either does not depend on the vertex or requires hitting a particular nonempty set of its neighbours, which has probability at least $p_v$. This is the elementary site comparison underlying bounds such as \cite{meester,millbound}.
+
+Call an all-neighbours vertex active. Reach of $v$ does not depend on its own choice. So the expected reached fraction in this comparison is at least the expected weight per vertex of the active components meeting seeds, with weights $1/\max(p_v,c_w)$ for any $0<c_w<1$, since an active vertex is reached exactly when its active component meets a seed.
+
+\emph{Joining active components.} Fix $0<t<1$. Activate sites independently with probability $tp_v$, then offer each inactive site a second chance of probability $(1-t)p_v/(1-tp_v)$, giving total probability $p_v$. Consider the first-round components of size at least $K$. For small $\epsilon>0$, condition (ii) supplies $c_0n$ disjoint paths of length at most $d_0$ between any two unions of these components of size at least $\epsilon n$ each. Choose $\xi>0$ such that fewer than $c_0n/2$ vertices have $p_v<\xi$ eventually (positive root mark and local convergence). On the remaining at least $c_0n/2$ paths, each path opens in the second round with conditional probability at least $[(1-t)\xi]^{d_0+1}$, independently across paths. There are at most $2^{n/K}$ partitions of the large components into two groups, so the probability that some partition into two groups of size at least $\epsilon n$ stays unjoined is at most
+\[
+ \exp\{n[(\log 2)/K-c_0((1-t)\xi)^{d_0+1}/2]\},
+\]
+which vanishes for large fixed $K$. Here we condition on the whole first-round configuration and choose the connecting paths for each partition by a fixed rule, so their opening events use independent second-round randomness; the order of limits is: fix $c_w,t,\epsilon$, take $c_0,d_0$ from (ii) and choose $\xi$, then a large fixed $K$, let $n\to\infty$, and only then let $\epsilon\downarrow0$, $c_w\downarrow0$ and $t\uparrow1$. This is the usual sprinkling argument \cite{abs}, with vertex-disjoint paths.
+
+So if the first-round large components have total size at least $3\epsilon n$, a single final component contains all but at most $\epsilon n$ of their vertices, and it is hit by a seed \wh. In either case the loss in weight per vertex is at most $3\epsilon/c_w$ outside an event of vanishing probability. By local convergence the expected first-round weight per vertex in components of size at least $K$ tends to the weighted tree probability of the same event, which is at least that of an infinite retained component. Letting $\epsilon\downarrow0$ for fixed $c_w,t$,
+\[
+ \liminf_n\E Y\ \ge\ \E\left[\frac{t p_o}{\max(p_o,c_w)}
+ \Prob(o\leftrightarrow\infty\mid \mathcal T,\ \text{root retained in round one})\right].
+\]
+As $c_w\downarrow0$ the right side tends to $t S(t)$; let $t\uparrow1$. At continuity points the upper bound in probability and the matching mean give convergence in probability.
+
+\emph{Possible jumps.} At each continuity point $0<s<1$, thin all selected arcs independently by a factor $s$. This has marginal marks $sp_v$ and the same independence across vertices, so the continuity case gives convergence to $S(s)$ for the thinned process, whose reached set is contained in the original one. Let $s\uparrow1$ along continuity points. The regular-tree formula follows from the backward recursion.
+\end{proof}
+
+For common $p=r/(1+r)$ the survival probability is monotone in $p$. Under \eqref{end} the upper bound forces positive tree survival at $r_2$ and the lower bound a zero left limit at $r_1$, so the infimum of rates with positive survival lies between them; below it the fraction vanishes and above it the left limit is positive. This proves the conjectured dichotomy in this class for every diverging sublinear seed count. At $r=1$ the large-cut hypothesis changes the prediction from the mixture of Theorem~\ref{neg} to convergence to $B_4=0.854102$, with the very same local tree.
+
+\subsection{Networks with clustered neighbourhoods}
+The argument extends to short cycles when the local limit is almost surely a locally finite cactus (every edge in at most one cycle; cycles of any length, possibly meeting at vertices). Assume condition (ii) and independent transmissibilities $P_v$ with a common law, as in Section~\ref{mom}. Define $S_C(t)$ on the limit by keeping the root, opening other sites independently with probability $t\alpha$ and bonds with probability $t\pi$, where $\alpha,\pi$ are the two-moment parameters; zero mean gives the trivial limit.
+
+\begin{corollary}\label{cact}
+For any diverging sublinear seed count the bounds of Theorem~\ref{expt} hold with $S_C$ in place of $S$. At continuity points two moments of transmissibility determine the limiting fraction, and the homogeneous exponential model has the deterministic onset \eqref{ald} on this class.
+\end{corollary}
+\begin{proof}
+For the upper bound, each limiting ball is a cactus; treating its boundary as the seed set and the root as the sole target, Section~\ref{mom} gives the exact probability through independent sites and bonds, with the target kept. The variance and radius argument is unchanged. For the lower bound on the mean, the two-moment comparison (Section~\ref{twomoment}) on the whole finite graph bounds the expected fraction below by that of the site--bond model, which is $1/\alpha$ times the expected fraction in active components meeting seeds. Use probabilities $t\alpha,t\pi$ first and second chances to reach $\alpha,\pi$; each disjoint path opens with conditional probability at least $[(1-t)\min(\alpha,\pi)]^{2d_0+1}$, and the same partition argument applies, giving a lower bound $tS_C(t)$. At jumps, discard all outgoing arcs at each vertex independently with probability $1-s$ and thin the rest by $s$; the new moments $s^2m_1,s^3m_2$ give parameters $s\alpha,s\pi$. For exponential recovery both parameters increase strictly and continuously in $r$, so positive survival at one rate gives positive survival at every larger rate, and the endpoint argument of Theorem~\ref{expt} applies.
+\end{proof}
+This complements the branching calculations on random graphs with triangles of Fransson and Trapman \cite{fransson}; here the graphs are deterministic and the cycles in the local cactus are arbitrary. The large-cut condition concerns the finite networks themselves, and Theorem~\ref{neg} shows why a local limit alone cannot justify the prediction.
+
+\section{Which features of infectiousness matter on a finite network?}\label{mom}
+This and the next two sections are for modellers. They concern one finite contact network and ask how much one needs to know about individual infectiousness. Burchard et al.\ \cite[Discussion and note b]{burch} asked how redistributing transmission over the infectious period changes expected outbreak size at fixed marginal transmissibility; they established invariance on trees and left open the general cyclic case and higher outbreak moments.
+
+\paragraph{Model and scope.} Take any finite simple graph. The transmissibilities $P_v$ are independent with a common law on $[0,1]$; given them, arcs from $v$ open independently with probability $P_v$. So every neighbour of $v$ receives the same transmission probability from $v$; weighted or directed contacts are outside the scope. For a vertex $v$, delete $v$ and count its neighbours in each remaining connected component; sort the counts as $d_1(v)\ge d_2(v)\ge\cdots$, padding with zeros. Put
+\[
+ D_j=\max_v\sum_{i=1}^j d_i(v),\quad j\ge1,
+ \qquad H_d=\E[1-(1-P_v)^d].
+\]
+$H_d$ is the probability of at least one success among $d$ specified contacts. The first $d$ values $H_i$ and the first $d$ moments $m_i$ determine each other by a triangular transformation.
+
+\begin{theorem}[Exact moment requirement]\label{order}
+For every specified seed set, the first $D_j$ moments of $P_v$ determine all moments through order $j$ of the number $F$ of people ever reached. For one uniform seed this is sharp, even for the single statistic $\E[(n-F)^j]$. In particular, for one uniform seed and uniformly over laws:
+\begin{enumerate}[label=(\roman*)]
+\item the mean is the same for all transmissibility laws with a common mean in $(0,1)$ exactly when the graph is a forest;
+\item two moments determine the mean exactly when the graph is a cactus (every edge in at most one cycle);
+\item the full final-size law requires, in the worst case, as many moments as the maximum degree.
+\end{enumerate}
+Sharpness concerns uniform determination over the class of laws by an initial segment of moments; it is not a lower bound at each particular law, nor for the isolated raw moment $\E F^j$.
+\end{theorem}
+\begin{proof}
+Use a nonempty target set $U$ of size at most $j$. Freeze every outgoing choice except that of $v$. If success, meaning reaching some target, depends on $v$'s choice, then $v\notin U$, $v$ is reached without using its own outgoing arcs, and a successful choice must hit a neighbour that has a path to $U$ avoiding $v$; conversely any such choice works by concatenation. These useful neighbours lie in at most $j$ components of the graph with $v$ deleted. So the conditional success probability is constant or $H_d$ for some $d\le D_j$. Replacing laws one vertex at a time proves sufficiency for every target-avoidance probability; summing over ordered $j$-tuples of targets with repetition gives $\E[(n-F)^j]$, and likewise for lower powers.
+
+Suppose $d=D_j>0$ and two laws agree up to moment $d-1$ and differ at $d$. In the replacement argument, all nonzero changes in success have the sign of the change in $H_d$. For strictness take the first replacement at a maximising $v$, let $v$ be the sole seed and take one target in each selected component. With positive probability every other vertex opens all its outgoing arcs (for a law of positive mean), and then exactly $d$ neighbours are useful; repeat targets if needed. This contribution cannot cancel in the average over uniform seeds and tuples. For $d=1$ use an initial law of positive mean. If $D_j=0$ the graph has no edges.
+
+Such perturbations can be arbitrarily small: perturb the uniform density in opposite directions by a small multiple of a degree-$d$ polynomial orthogonal on $[0,1]$ to all lower degrees. The last assertion follows by taking $j$ at least the maximum degree. A cycle through $v$ is equivalent to two neighbours of $v$ connected after deleting $v$. Three neighbours in one component give three internally disjoint paths from $v$ to a common branch point (take a minimal tree spanning the three neighbours), hence two cycles sharing an edge; conversely two distinct cycles sharing an edge yield a vertex with three such neighbours. This proves (i) and (ii).
+\end{proof}
+
+\paragraph{Keeping the recovery law fixed.}
+The same sharpness holds with a fixed recovery clock and a constant baseline. Let $L$ be the number of available rounds of transmission before recovery, with fixed positive probabilities $w_i$ at $i=1,\ldots,d$. With independent trials per edge given $L$, and round probabilities $c_i\in(0,1)$, the conditional transmissibility at $L=i$ is $x_i=1-\prod_{a\le i}(1-c_a)$, with $x_0=0$. This includes geometric recovery with an independent fair choice per person of whether transmission precedes recovery in the last round, as in the untruncated version of the comparison in \cite{burch}; choices are independent across people, with no global time limit. At a constant interior baseline the $x_i$ strictly increase. Vary $x_1,\ldots,x_d$ locally with later values fixed; the profile stays feasible via $c_i=(x_i-x_{i-1})/(1-x_{i-1})$. The Jacobian of the first $d$ moments is $(a w_i x_i^{a-1})_{a,i=1}^d$, invertible by the Vandermonde determinant. So one can move moment $d$ alone among the first $d$, in either direction. On every graph with a cycle the expected final size from a uniform seed can therefore increase or decrease at fixed mean transmissibility and unchanged recovery law, and a cycle permits but does not force a change: taking $d$ one more than the maximum degree gives a non-constant profile with the same full final-size law as the constant one.
+
+A related point concerns the probability that a uniform seed infects at least one neighbour, $n^{-1}\sum_v H_{\deg(v)}$. If $2\le D_1<\Delta$ for maximum degree $\Delta$, one can change $H_{D_1}$ and compensate with $H_\Delta$, keeping the other $H_i$ fixed. The mean outbreak size then changes strictly while the marginal transmissibility and the average probability of escaping the seed stay fixed: an empirical proxy can predict without identifying.
+
+\subsection{A two-moment comparison and a practical bracket}\label{twomoment}
+For $m_1>0$ put $\alpha=m_1^2/m_2$ and $\pi=m_2/m_1$, and replace $P_v$ by $\pi$ with probability $\alpha$ and by zero otherwise. The first two moments agree. For every $d\ge1$,
+\[
+ H_d=m_1\,\E_{\rm sb}\!\left[\sum_{i=0}^{d-1}(1-P_v)^i\right]
+ \ \ge\ m_1\sum_{i=0}^{d-1}(1-\pi)^i=\alpha[1-(1-\pi)^d],
+\]
+where the size-biased law has density $P_v/m_1$ relative to the original law and mean $\pi$; Jensen's inequality applies, strictly for $d\ge3$ if the positive part of $P_v$ varies. The replacement process is independent site--bond percolation with an inactive fringe: a target is reached exactly when a bond-open path from a seed has all vertices except the target active. An undirected bond suffices because exploration tests each edge at most once.
+
+\begin{corollary}[Two-moment bracket for the mean]\label{bracket}
+Let $T=m_1>0$ and $m_2=\E P_v^2$. For any finite simple graph and any fixed seed set,
+\[
+ \E_{\rm sb}F\ \le\ \E F\ \le\ \E_{\rm bond}F,
+\]
+where ``bond'' opens every arc independently with probability $T$, and ``sb'' is independent site--bond percolation with site probability $\alpha=T^2/m_2$ (applied to seeds too, as the probability that a seed transmits at all) and bond probability $\pi=m_2/T$; in both, $F$ counts every reached person, including inactive seeds and inactive people reached at the fringe. The lower bound is an equality on every cactus. For one uniform seed, the upper bound is strict on every graph with a cycle when $P_v$ is not almost surely constant, and the lower bound is strict on every non-cactus when the positive part of $P_v$ varies.
+\end{corollary}
+\begin{proof}
+By the replacement argument of Theorem~\ref{order}, reaching a target depends on a vertex's choice only through $H_d$ for some $d\le D_1$. Jensen's inequality gives $H_d\le1-(1-T)^d$, with equality for $d=1$ and strict inequality for $d\ge2$ when $P_v$ is non-constant; the display above gives $H_d\ge\alpha[1-(1-\pi)^d]$, with equality for $d\le2$. Replacing vertices one at a time and summing over targets gives both inequalities for every seed set. On a cactus $D_1\le2$, so only $d\le2$ occurs and the lower bound is an equality. Strictness follows as in the proof of Theorem~\ref{order} at a vertex with $D_1\ge2$ (upper) or $D_1\ge3$ (lower), using Theorem~\ref{order}(i)--(ii).
+\end{proof}
+The upper bound is classical \cite{kuulasmaa,millbound}, as is the lower bound with $T$ alone (site percolation, $\alpha=T$, $\pi=1$) \cite{millbound}. The point here is that one extra number, $\E P_v^2$, raises the lower bound to the site--bond value, which is exact on cacti and coincides with the upper bound when $m_2=T^2$. Both ends are standard percolation quantities and are easy to compute or simulate. On the 316 Belgian household graphs of Section~\ref{data}, at $T=1/2$ and $m_2=1/3$ (the exponential model at $r=1$), the bracket is $2.82921\le2.87504\le3.12647$ expected people per household, including the index case. A modeller who knows the mean and the second moment of individual transmissibility, for example from the distribution of infectious periods, can report this interval instead of a single number that silently assumes one particular law.
+
+\section{A sign test for peaked infectiousness}\label{timing}
+Burchard et al.\ \cite[Table 1 and note b]{burch} found that concentrating transmission in the first days of infection could move the mean outbreak size in either direction. One can decide when the sign is the same on \emph{every} cyclic graph by checking two contacts.
+
+Each person draws an independent number $L$ of available rounds from a common law, used in both profiles, with $\Prob(L=1)>0$; with an age limit, $L$ is capped at it. Compare daily transmission probabilities $q_i$ with a constant $c\in(0,1)$ matched on $T=\E X=\E Y$, where
+\[
+X=1-\prod_{i=1}^L(1-q_i),\qquad Y=1-(1-c)^L,\qquad
+ \Delta_d=\E[(1-Y)^d-(1-X)^d].
+\]
+So $\Delta_d$ is the change in $H_d$ from the constant to the varying profile. Assume $0<q_1<c$, $0\le q_i<1$, and that the indices with $q_i>c$ form an interval; this includes unimodal profiles starting below the matched constant. There is no calendar deadline. A graph is cyclic if it contains a cycle.
+
+\begin{theorem}[A two-contact sign test]\label{sign}
+With one uniform seed: if $\Delta_2<0$, the varying profile gives a strictly smaller mean final size on every finite cyclic graph. If $\Delta_2=0$, the means agree on every cactus and the varying profile gives a strictly smaller mean on every non-cactus. If $\Delta_2>0$, the varying profile gives a strictly larger mean on every cyclic cactus but a strictly smaller one on all sufficiently large complete graphs. For any fixed seed set the same signs hold as weak inequalities in the first two cases.
+\end{theorem}
+\begin{proof}
+Write $\bar Q(y)=\Prob(X>y)-\Prob(Y>y)$; its integral over $[0,1]$ is zero. For $L=i$ write the two probabilities as $x_i,y_i$. Ignoring zeros, the signs of $x_i-y_i$ are successively negative, positive and possibly negative, because the increments of $\sum_{a\le i}\log((1-c)/(1-q_a))$ have this order. The signs of $\bar Q$ have the same order, with some intervals possibly missing: each index contributes a signed interval between $x_i$ and $y_i$, weighted by $\Prob(L=i)$, and since both sequences are nondecreasing the interiors of intervals of opposite sign are disjoint and ordered by index. The first difference occurs with positive probability.
+
+Now $\Delta_d/d=\int_0^1 y^{d-1} \bar Q(1-y)\,dy$. If $\bar Q$ has only the signs $-,+$, every $\Delta_d$ with $d\ge2$ is negative (subtract the weight at the sign change). Otherwise $\bar Q(1-y)$ is negative outside two change points and positive between them, allowing zeros. For $d>2$ subtract the secant line of $y^{d-1}$ through those points; strict convexity makes the remaining integral strictly negative, and the line has positive slope, so $\Delta_2\le0$ implies $\Delta_d<0$ for all $d>2$. This extends the single-crossing comparison of transmissibility in \cite{wilkinson}. The replacement and strictness arguments of Theorem~\ref{order} give the first two cases, the weak inequalities for fixed seed sets, and the cactus assertion in the third.
+
+For the complete-graph assertion condition on the seed having at least one opportunity, an event of probability $a_1=\Prob(L\ge1)$ common to both laws. For a specified other target in $K_n$ let $M'$ count the remaining people with at least one opportunity; $M'$ is binomial with parameters $n-2$ and $a_1$, and the internal vertices of a successful simple path are among them. In the varying model failure has conditional probability at least
+\[
+ \Prob(L=1\mid L\ge1)(1-q_1)(1-a_1 q_1)^{n-2}
+\]
+(failure on all these first contacts and the target). In the constant model the first opportunities alone give independent arcs of probability $c$; given $M'$, a union bound over cuts separating source and target, with $v_c=1-c$, bounds failure by
+\[
+ v_c^{M'+1}\sum_{i=0}^{M'}\binom{M'}i v_c^{i(M'-i)}
+ \le 2v_c^{M'+1}(1+v_c^{M'/2})^{M'}\le C v_c^{M'+1},
+\]
+splitting at $M'/2$; the last factor is bounded because $M'v_c^{M'/2}$ is. Averaging gives at most $Cv_c(1-a_1c)^{n-2}$, eventually smaller than the varying-model lower bound since $q_1<c$. Exchangeability proves the claim.
+\end{proof}
+
+\subsection{Every cyclic graph has an equality point}
+The next statement varies the mean duration and rematches the constant at each duration. It needs no unimodality beyond an initial rise. Use independent geometric recovery with probability $\gamma$ per round, a separate fair ordering coin per person per round, and no calendar cap.
+
+\begin{proposition}\label{reverse}
+Fix $0<q_1<q_2<1$, $0\le q_i<1$ and $\sum_i q_i<\infty$. On every finite cyclic graph the mean difference (varying minus matched constant) is positive for $\gamma$ close enough to zero and negative for $\gamma$ close enough to one; both ranges can be chosen independently of the graph. So every such graph has an interior equality point, all cyclic cacti share the same equality set, and no single point works for every cyclic graph.
+\end{proposition}
+\begin{proof}
+Put $\varrho=1-\gamma$. The mass at $L=0$ is $\gamma/2$, and given $L\ge1$, $L$ has probabilities $(1-\varrho)\varrho^{i-1}$; use this conditional law throughout, which multiplies all differences by the same positive factor. Put $\bar z=\E[X\mid L\ge1]$; matching gives $c=(1-\varrho)\bar z/(1-\varrho\bar z)$.
+
+As $\gamma\downarrow0$, $X$ converges to $x_*=1-\prod_i(1-q_i)\in(0,1)$ and $c/\gamma\to x_*/(1-x_*)$. Since $\gamma L$ converges in law to a mean-one exponential $E$, $Y$ converges in law to $1-\exp(-x_* E/(1-x_*))$, which has mean $x_*$ and is non-constant. Strict convexity of $(1-x)^d$ gives positive differences for each fixed $d\ge2$. Uniformity in $d$ holds because $\Prob(Y\le q_1/2\mid L\ge1)$ stays above some $\varepsilon_0>0$, so $\varepsilon_0(1-q_1/2)^d>(1-q_1)^d$ handles all large $d$.
+
+As $\varrho\downarrow0$, write $A_q=(1-q_1)(q_2-q_1)>0$ and $y=1-(1-q_1)^2$. Then $c=q_1+A_q\varrho+O(\varrho^2)$ and $x_2=y+A_q$. With $h(x)=1-(1-x)^d$ the conditional difference is
+\[
+ \varrho[h(y+A_q)-h(y)-A_qh'(q_1)]+O_d(\varrho^2)<0
+\]
+for small $\varrho>0$ by strict concavity and $y>q_1$. For large $d$ the conditional failure moment of $X$ is at least $(1-\varrho)(1-q_1)^d$ and that of $Y$ at most $(1-c)^d$; since $(1-c)/(1-q_1)=1-(q_2-q_1)\varrho+O(\varrho^2)$, every integer $d>1/(q_2-q_1)$ has the required sign for small $\varrho$.
+
+The replacement proof gives strictness, and continuity gives existence. The cactus equality set is the zero set of $\Delta_2$. If equality held on all cyclic graphs at one point, consider the complete graphs $K_{d+1}$, where $D_1=d$, for $d=2,3,\ldots$ in turn. If the first $d-1$ moments of $X$ and $Y$ agree, the sign-coherent replacement argument in the proof of Theorem~\ref{order} makes equal means on $K_{d+1}$ impossible unless $H_d$, and hence the $d$-th moment, also agrees. By induction all moments, hence the laws of $X$ and $Y$, would agree, and then $x_i=y_i$ for all $i$, contradicting $q_2>q_1$.
+\end{proof}
+
+\subsection{The published profile and the stopping rule}\label{grid}
+For the comparison in \cite{burch} we used the authors' replication code to fix the discretisation, the ordering of events and two time limits. At infection age $i=1,\ldots,199$ the varying profile is
+\[
+ q_i=\lambda\left(\frac{2i-1}{7}\right)^{3/2}\exp((4-i)/2),
+\]
+the midpoint density of a chi-square distribution with five degrees of freedom, normalised at age four. We enclose the unique matching root $\lambda$ by rational bounds instead of rounding it. The code also imposes a calendar limit of 200 steps from seeding; Theorem~\ref{sign} applies without it.
+
+For mean durations $\tau=1/\gamma=7,\ldots,14$ and $c=0.10,0.15,0.20,0.25,0.30$, every setting has $q_1<c$. Exactly 14 settings have $\Delta_2>0$: $c=0.10$ at all eight durations and $c=0.15$ at $\tau\ge9$ (Figure~\ref{fig:grid}). In the other 26 settings the varying profile lowers the mean on every cyclic graph without the calendar limit. In all 14 positive settings the triangle $K_3$ and the complete graph $K_8$ give opposite signs even with the calendar limit; $K_8$ is a mathematical witness outside the household sample.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small\sffamily,x=1.15cm,y=.72cm]
+\foreach \t [count=\i from 0] in {7,...,14}{\node at (\i+.5,-.45){\t};}
+\foreach \c [count=\j from 0] in {0.10,0.15,0.20,0.25,0.30}{\node[anchor=east] at (-.1,4.5-\j){\c};}
+\foreach \i in {0,...,7}{\foreach \j in {2,3,4}{\fill[teal!55] (\i,4-\j) rectangle ++(1,1);\node[white,font=\footnotesize] at (\i+.5,4.5-\j){$-$};}}
+\foreach \i/\n in {0/1,1/2,2/2,3/8,4/8,5/18,6/18,7/18}{\fill[sand] (\i,4) rectangle ++(1,1);\node[font=\footnotesize] at (\i+.5,4.5){$+$\,\n};}
+\fill[teal!55] (0,3) rectangle ++(1,1);\node[white,font=\footnotesize] at (.5,3.5){$-$};
+\fill[teal!55] (1,3) rectangle ++(1,1);\node[white,font=\footnotesize] at (1.5,3.5){$-$};
+\foreach \i/\n in {2/1,3/1,4/1,5/1,6/1,7/2}{\fill[sand] (\i,3) rectangle ++(1,1);\node[font=\footnotesize] at (\i+.5,3.5){$+$\,\n};}
+\foreach \i in {0,...,8}{\draw[white,line width=1pt] (\i,0)--(\i,5);}\foreach \j in {0,...,5}{\draw[white,line width=1pt] (0,\j)--(8,\j);}
+\node at (4,-1.15){mean infectious duration $\tau$ (rounds)};
+\node[rotate=90] at (-1.25,2.5){matched constant $c$};
+\end{tikzpicture}
+\caption{Outcome of the two-contact test on the 40 settings of Burchard et al.\ \cite{burch}. A dark cell ($-$, $\Delta_2<0$) means the peaked profile lowers the mean outbreak size on every finite cyclic graph, with no need to look at the graph; these 26 settings give all $55{,}796$ negative signs in Section~\ref{corpus}. A light cell ($+$, $\Delta_2>0$) means the sign depends on the graph: it is positive on every cyclic cactus and negative on large complete graphs. The number in a light cell is how many of the 2{,}146 published networks the moment criterion still certifies as positive (82 in total); the remaining comparisons in light cells are left unresolved by the test.}\label{fig:grid}
+\end{figure}
+
+On the triangle at $\tau=7$ the calendar-limited mean difference satisfies
+\[
+\begin{array}{c|c}
+ c & \text{difference in expected count}\\\hline
+0.1239388 &(5.19,\ 5.21)\times10^{-9}\\
+0.1239389 &(-1.722,\ -1.719)\times10^{-8}
+\end{array}
+\]
+Matching varies continuously and strictly with scale, so an equality lies between these values of $c$, which fall between two adjacent grid values; we do not claim a zero on the grid or uniqueness. Both signs also hold with 200 ages, as in the printed matching formula. Without the calendar limit the exact difference on the triangle is $2T\Delta_2$, from the direct and two-edge routes to either target.
+
+\paragraph{Certificate.}
+For $d$ contacts compute $H_d$ backwards in age, starting from zero after the last age, by
+\[
+ h_i=(1-\gamma/2)(1-f_i)+(1-\gamma)f_i h_{i+1},\qquad f_i=(1-q_i)^d ,
+\]
+which is increasing in $q_i$ and $h_{i+1}$. The script \texttt{profile\_grid.py} uses integer square roots, a positive series enclosure of $e^{1/2}$, interval bisection for $\lambda$, and outward bounds in \eqref{cut} with per-vertex failure factors $1-H_d$.
+
+To bound the loss from the calendar cap, sum over simple paths of length $j$ from the seed, at most $(n-1)!/(n-1-j)!$ of them; tails differ along a path. Conditional on success, each constant-profile delay is a truncated geometric variable with success parameter at least $1-0.9(1-\gamma)$, so a successful path takes more than 200 steps with probability at most $\Prob(\mathrm{Bin}(200,1-0.9(1-\gamma))<j)$. For the varying profile the unconditional first-success mass at age $i$ is at most $2i^2(0.61)^i(1-\gamma)^{i-1}$ by the displayed shape and $\lambda<1$. Weighting by $x^i$ with $x=3/2$, its sum is at most $M_x=2x(1+w)/(1-w)^3$ for $w=0.61x(1-\gamma)$, and the path bound is $M_x^jx^{-201}$. Every missed target has a late successful path, so the sum bounds the expected count lost. On graphs with at most seven vertices the losses are below $1.8\times10^{-7}$ and $5.5\times10^{-14}$ for the two profiles on the grid. The triangle enclosures use tighter bounds of their own.
+
+\section{A check against 2{,}146 published networks}\label{corpus}
+We applied the sign test to the public edge lists and paired simulation summaries of Burchard et al.\ \cite{burch}, read from their replication package at a pinned commit. We reconstructed the largest component for each of 2{,}406 candidate network identifiers; removing 260 with fewer than 40 vertices left exactly the 2{,}146 identifiers in the archived results, each with all 40 settings, with no ties for largest component. Following the simulation code we removed loops, collapsed repeated edges and gave every edge unit weight. The archived summaries are means (rounded to four decimals) and standard deviations of paired differences over 10{,}000 replicates per network.
+
+All 2{,}146 networks contain cycles. They have 40 to 1{,}729 vertices; only one is a cactus. The mean requirement $D_1$ ranges from 2 to 169 and is smaller than the maximum degree in 876 networks. It is computed in linear time by depth-first search: for each vertex $v$, a child subtree with no back edge to a strict ancestor of $v$ becomes a separate component when $v$ is deleted, with count equal to the tree edge plus its back edges to $v$; all remaining neighbours lie in one component. Sorting the counts within vertices and taking running maxima of their prefix sums gives the whole hierarchy in $O(n+e\log(2+\Delta))$ time for $e$ edges.
+
+\paragraph{The signs determined by the graph and the two profiles.}
+For the 199-age model without the calendar deadline, the 26 settings with $\Delta_2<0$ give $26\times2{,}146=55{,}796$ strictly negative mean changes; these signs follow from the setting alone, since every network is cyclic. In the other 14 settings we certify a positive change when all $\Delta_d$ for $2\le d\le D_1$ are positive; this graph-specific criterion adds 82 cases. So the procedure signs 55{,}878 of 85{,}840 comparisons ($65.10\%$) and leaves 29{,}962 unresolved; of the 30{,}044 comparisons in the 14 graph-dependent settings it resolves 82. It is a sufficient test, gives no magnitudes and does not use the simulation estimates.
+
+Of the 55{,}796 negative predictions, 62 archived estimates (in 21 networks) were positive. Of the 82 positive predictions, six estimates (in four networks) were negative, each less than $0.44$ estimated standard errors from zero. We used the archived standard deviation of the paired differences divided by $\sqrt{10{,}000}$. The simulations match profiles numerically and impose a calendar deadline; the code check confirms that the archived matched transmissibility agrees with our exact value to within $10^{-11}$ in every setting. These comparisons measure agreement with finite simulations, not accuracy against observed infections.
+
+\paragraph{The apparent exceptions.}
+All six positive estimates more than two standard errors above zero among the negative predictions came from one network, identifier 89. The simulations used common random draws across settings within a network, so the six are not independent. We selected this network after seeing the discrepancies.
+
+It has 60 vertices and 61 edges. There are 2{,}760 ordered pairs joined by one simple path, 756 by two and 24 by four. For each pair, take inclusion--exclusion over its paths. In any union of selected paths every tail uses at most two different outgoing edges because the network is a cactus, so an intersection has probability $T^a m_2^b$, where $a,b$ count tails using one and two edges. Summing the signed terms, dividing by 60 and adding the seed gives the exact mean before the calendar deadline; setting $T=m_2=1$ gives 60 as a check. To bound calendar losses we convolved the unconditional first-success masses $(1-\gamma/2)(1-\gamma)^{i-1} q_i\prod_{j<i}(1-q_j)$ along the 4{,}368 simple paths (with $c$ in place of $q_i$ for the constant profile), keeping all mass beyond 200 as an upper bound on future late success. The longest path has 19 edges, and the loss is below $4.29\times10^{-7}$ people per profile at every setting. The changes in expected count below include that allowance.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\tau$ at $c=0.30$ & Archived difference & Paired standard error & Exact difference \\
+\midrule
+9  & $+0.2174$ & $0.10742$ & $-0.04205$\\
+10 & $+0.3152$ & $0.11783$ & $-0.04440$\\
+11 & $+0.3823$ & $0.12564$ & $-0.04612$\\
+12 & $+0.3656$ & $0.13341$ & $-0.04731$\\
+13 & $+0.3218$ & $0.14012$ & $-0.04805$\\
+14 & $+0.3040$ & $0.14568$ & $-0.04842$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These six archived values lie 2.4 to 3.4 standard errors above the exact values. Over all 40 settings on this network the archived estimates sit above the exact values in 28 cases, and 18 archived signs differ from the exact signs, a pattern consistent with one shared upward fluctuation of the common random numbers rather than six separate effects. We cannot attribute them to a particular draw. Perturbing the matched scale by $10^{-10}$ would change the expected count by at most $59\cdot122\cdot199\cdot10^{-10}<0.00015$, by coupling all potential contact trials.
+
+\paragraph{Graph definition matters for the predictor.}
+The replication analysis script warns that it computes degrees before simplification, whereas the simulator removes loops. We found 1{,}335 extra edges, all loops, in 368 retained networks. Recomputing the analytical change in seed escape, $n^{-1}\sum_v\Delta_{\deg(v)}$, on the simulated graphs changes its sign in 11 of 85{,}840 comparisons and its value by at most $0.45716$ percentage points. Four of the 82 certified positive mean changes have negative escape changes even after simplification. This concerns the sign of escape alone; the published regression also includes smooth functions of parameters and network structure, and we have not refitted it.
+
+\section{Directional reach in recorded household networks}\label{data}
+\paragraph{Data and scope.} Goeyvaerts and colleagues \cite{bel} collected one-day contact diaries in Flanders and Brussels from households with a child aged 12 or younger. Of 342 participating households the investigators excluded 24 for missing data and two because family roles could not be coded. We used the 316 networks marked for inclusion in the \texttt{ergm.multi} package \cite{ergm}: 1{,}259 people, 1{,}852 undirected physical-contact edges and 29 distinct graph topologies. The released supplement contains only the histogram of these 29 topologies. The diaries record contacts on one day; they cannot establish the timing or persistence of ties, identify transmission rates or validate predicted directions of infection. All calculations below assume static, equally weighted contacts and quantify consequences of that assumption.
+
+We used all 2{,}004 unordered within-household pairs, including non-neighbours. Eighteen of the 159 four-person households have exactly the diamond graph of Section~\ref{direction}. The mean requirement $D_1$ was one through six in 29, 72, 149, 55, 9 and 2 households respectively, so for 215 of 316 graphs even two matched moments leave room for a change in expected final size (Theorem~\ref{order}).
+
+\paragraph{How much does one more moment buy?}
+With a uniform seed in each household and equal household weights, the exponential model at $r=1$ gives an expected final count of $2.87504$, including the seed. Independent bonds with the same marginal probability $1/2$ give $3.12647$, an excess of $0.25143$ people per household; the two-moment site--bond model ($\alpha=3/4$, $\pi=2/3$) gives $2.82921$, a deficit of $0.04583$ (Corollary~\ref{bracket}). This measures differences between model predictions on recorded graphs; there are no observed infection counts to score them against.
+
+\paragraph{When the first secondary case points the wrong way.}
+We applied the 40 settings of Section~\ref{grid} to the same graphs. Of the 316 households, 287 contain a cycle. Across the $287\times40=11{,}480$ comparisons, 580 had a lower probability of at least one secondary case under the peaked profile but a larger expected final count; the other 10{,}900 had matching signs. All these signs survive the calendar limit. Counting each cyclic topology once gives 48 disagreements in $21\times40=840$ comparisons; repeated parameters on one graph are not independent observations. At $\tau=7$, $c=0.10$, 145 of the 287 cyclic households show this reversal, 127 of them complete four-person graphs. On that graph the chance of a first secondary case falls by $0.1660$ percentage points, yet the mean rises by $0.00518$ people. At the same parameters a complete six-person graph has a mean change of $-0.04325$, consistent in sign with \cite[Table~1]{burch}. These small effects limit the use of the first secondary case alone as a predictor of sign. They do not assess the fitted regression or the 2{,}146 networks.
+
+\paragraph{A calendar effect on forests.}
+The other 29 households are matchings or stars, possibly with isolated vertices. Without the calendar limit their expected counts agree under the two profiles; a matching keeps equality under the limit. On a star with at least two leaves the peaked profile loses strictly fewer late two-edge transmissions. For the 199-age protocol, sum the two-edge probabilities with delays adding to at least 201 and divide out $(1-\gamma/2)^2(1-\gamma)^{199}$. For the constant profile the 198 ordered decompositions of 201 alone contribute $198c^2(1-c)^{199}\ge198(0.3)^2(0.7)^{199}$. For the other profile the sum is at most $\sum_{j\ge201}4(j-1)(j/2)^4(0.61)^j$, by the age bound and the arithmetic--geometric mean inequality; successive terms have ratio below $0.63$, and the geometric bound is under one per cent of the constant-profile lower bound. These differences depend on exact matching and are far below the simulation's numerical precision. We exclude forests from the sign comparison above. Counted anyway, in the exactly matched model with the calendar limit, the stars would add 339 comparisons (independent grid check in the supplement) in which a lower probability of a first secondary case accompanies a minutely higher mean.
+
+\paragraph{Reversing a pair.}
+Hold each recorded graph fixed and give all edges the same contact rate and all people the same exponential recovery law. Let $g_{ij}(r)$ be the probability that sole seed $i$ ultimately infects $j$, possibly through others, minus the probability with the roles exchanged. For every $r>0$ the same 207 pairs in 36 households had nonzero gaps, with the same signs. Restoring the two households excluded for role coding adds nine reciprocal pairs, since both graphs are complete. Among the 207 asymmetric pairs the member of higher degree had higher reach in 199 cases and lower reach in three; five pairs had equal degrees. Another 130 pairs had unequal degrees but equal reach.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$r$ & $p=r/(1+r)$ & Mean $|g_{ij}|$ & Largest $|g_{ij}|$\\
+\midrule
+$1/4$ & 0.20 & 0.00484 & 0.24763\\
+$1$   & 0.50 & 0.09891 & 3.53698\\
+$4$   & 0.80 & 0.15459 & 3.19724\\
+\bottomrule
+\end{tabular}
+
+\small Absolute gaps in percentage points, equal weight per pair.
+\end{center}
+
+Over all positive rates the largest gap was 4.28834 percentage points at $r\simeq1.75155$, in a seven-person household, and the mean absolute gap peaked at 0.16448 percentage points at $r\simeq2.68255$. The largest pair gaps all come from one seven-person graph, a clique lacking three edges at one member. At $r=1$, removing that graph leaves 1{,}983 pairs with mean and maximum 0.08640 and 1.50463 percentage points; with all graphs retained but households weighted equally, the mean is 0.06437 percentage points.
+
+\paragraph{Exact checks.}
+For a graph of order $n$ put $\Pi_n=\prod_{d=1}^{n-1}(1+dr)$. In \eqref{cut}, multiplying the probability of reaching exactly $S$ by $\Pi_n^{|S|}$ gives a polynomial of degree at most $(n-1)|S|$, since each recursive step supplies at most one denominator factor per new vertex. Summing over sets excluding the target, $\Pi_n^{n-1}g_{ij}$ has degree at most $(n-1)^2$, and we recovered all coefficients by integer interpolation at $0,\ldots,(n-1)^2$. For each of the 285 pairs across the 29 topologies the coefficients vanished identically or had a single sign. An independent first-event calculation checked the three tabulated rates. For each of the 12 distinct nonzero absolute gap functions and their weighted mean, the derivative numerator has one sign change, from positive to negative in ascending degree; Descartes' rule and rational bisection isolate each maximum.
+
+The 36 households with unequal reach were exactly those containing an induced diamond. This agreement is sample-specific: the triangle-free $K_{2,3}$ has six asymmetric pairs, each with absolute gap $1/288$ at $r=1$, while in $K_{2,2,2}$ automorphisms exchange every pair despite twelve induced diamonds.
+
+\paragraph{When direction matters in a household model.}
+Let $R$ be the within-household reach matrix. Household models use expected numbers of secondary cases of each type given the type of the index case \cite{ball}. If an application weights entry by a vector $a$ and onward contributions by $b$, replacing $R$ by its symmetrisation changes the scalar prediction by
+\[
+ a^\top Rb-a^\top \tfrac12(R+R^\top)b=\tfrac12\sum_{i<j}(a_i b_j-a_j b_i)g_{ij}.
+\]
+This vanishes for proportional weights. With nonnegative weights each summing to one, the absolute discrepancy on these graphs is at most half the largest gap, attained by point masses at a maximising pair. This is an algebraic sensitivity analysis; the diaries provide no estimates of either weight vector.
+
+\section{Discussion}\label{discussion}
+\paragraph{What the results change.} Aldous's question has two parts that the counterexample separates. Can a positive chance of a linear-size outbreak at one rate coexist with a positive chance of a vanishing outbreak at a larger rate, persistently along the whole sequence? Theorem~\ref{neg} says yes, even when every fixed neighbourhood looks like a regular tree. If that is ruled out, can onset be located uniformly over the limiting response profiles? Theorems~\ref{pos} and~\ref{crit} answer both questions for maximum degree three in the homogeneous model, and Theorem~\ref{expt} and Corollary~\ref{cact} show that many disjoint routes across large cuts restore a deterministic onset fixed by the local tree or cactus. Work on forecasting from local samples \cite{forecast} motivates asking where global connectivity enters; here, with many seeds, local survival probabilities fix the attack fraction under the large-cut condition, and on local cacti the second moment of transmissibility enters as well.
+
+\paragraph{Relation to earlier work.} The directed percolation representation of SIR and the distinction between forward and backward survival are classical \cite{kuulasmaa,newman,kenah,second,trapman,meester}, as is the fact that heterogeneous infectiousness changes outbreak probabilities and sizes at fixed mean transmissibility \cite{kuulasmaa,miller07,millbound}. Hiraoka and Saramäki \cite{hira} distinguish equality in law, marginal reach and expected size when comparing epidemics with bond percolation. The closed-cut calculation \eqref{cut} is related to Miller's exchangeable final-size recursion \cite{miller}, here with labelled sets. Locality results for independent arc percolation on expanders \cite{abs} rely on different dependence and connectivity assumptions; our examples have sparse cuts and dependent outgoing arcs, and nothing here contradicts the usual laws on randomly mixed regular graphs. We do not claim originality for single-vertex replacement, Jensen's inequality, the single-crossing argument, the static reach representation or the upper half of the bracket. A targeted search of journal articles, arXiv and repositories (recorded in the supplement) did not find the counterexample, the degree-three boundary, the formula for $D_j$ or the sign classification; this is not a priority claim.
+
+\paragraph{Open questions.} Whether the large-cut condition rules out a mixed interval for general locally convergent graphs with overlapping cycles and homogeneous exponential recovery remains open. So does the existence of a degree-three counterexample with heterogeneous periods inside Aldous's full class, and the behaviour for seed counts between $\log n$ and the number of communities.
+
+\section{Limitations}\label{limits}
+\begin{itemize}
+\item The counterexample graphs are non-explicit (selected by a probabilistic argument), astronomically large and finely tuned; the mixed interval has width about $2.5\times10^{-4}$. They are a statement about a universal conjecture, not about realistic networks.
+\item The mixed regime needs fewer seeds than satellite communities ($k=o(\log n)$); faster seeding gives a deterministic onset in this construction.
+\item Theorem~\ref{pos} and the ``degree four is smallest'' statement are proved only for identical people with exponential infectious periods and equal contact rates.
+\item The proof of Lemma~\ref{block} follows standard configuration-model exploration arguments and is written in condensed form; it has been checked by independent reading and adversarial review but not formalised.
+\item The finite results assume that a person transmits to each contact with the same probability, contacts are static and unweighted, and (for strictness) the index case is uniform. The sign test ignores calendar deadlines; separate bounds handle the published 200-step protocol.
+\item The data sections use recorded contacts and published simulation summaries. No infection outcomes enter. Counts of settings and repeated topologies are not independent replications and are not measures of predictive accuracy.
+\end{itemize}
+
+\section{Plain-English summary}\label{plain}
+Epidemic theory usually assumes that there is a tipping point: below a certain infectiousness, outbreaks fizzle; above it, a sizeable fraction of the population is infected. David Aldous conjectured that such a tipping point exists on any contact network whatsoever, provided infection starts from a modest, randomly scattered handful of cases. We show that this is false. The reason is subtle: each person has a single infectious period shared by all of their contacts, and on certain small patterns of contacts this makes infection more likely to flow one way than the other, even though every contact is two-way. By chaining such patterns many times, one can build a network in which two large halves are joined so that, for a narrow range of infectiousness, the same epidemic either stays small or infects almost half the population, each with a fixed probability that does not go away as the network grows. The networks needed are unimaginably large; the point is logical, not practical. We also show that if everyone has at most three contacts, or if the network has many independent routes between any two large groups, the tipping point does exist.
+
+For people who build epidemic models on small networks such as households, the paper gives three usable results. First, a simple graph calculation says how many features of the distribution of individual infectiousness (its average, its spread, and so on) actually matter for the expected outbreak size; on any network without loops only the average matters. Second, a two-contact test tells whether concentrating infectiousness early in the infection will raise or lower expected outbreak size on every network with loops. Third, knowing just the average and the second moment of individual infectiousness pins the expected outbreak size between two easily computed numbers. None of these results has been checked against real infection data.
+
+\section*{Reproducibility and availability}\label{repro}
+The supplement contains the exact rational calculations (connector values, the diamond identity, the polynomial gap identity, root brackets), interval certificates for the profile grid and the calendar cap, the aggregate household topology table, aggregate structural statistics and derived results for the 2{,}146 networks, the exact network 89 path polynomial, instructions and checksums for retrieving the public source data, and a command-line tool for $D_j$ and the sign test on any graph. A separate exploration-based script, written independently of the main calculations, re-derives the connector values, the root brackets, the diamond and toast values, the household means and the bracket of Corollary~\ref{bracket}. The default replay takes about 20 seconds and the replay from the pinned public sources about 35 seconds on a laptop with one thread. The third-party simulation estimates and contact records are not redistributed; they are read from their public sources and verified by SHA-256. The large-graph results rest on proofs, with no Monte Carlo premise.
+
+\paragraph{AI assistance.} This work was produced with AI assistance, including the proofs, code and text, and was checked internally by independent exact computation and adversarial mathematical review. It has not been peer reviewed, and no part of it has been formalised in a proof assistant.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{ald16} D. Aldous (2016). The incipient giant component in bond percolation on general finite weighted graphs. \emph{Electronic Communications in Probability} 21, paper 68, 1--9. \doi{10.1214/16-ECP21}. Also \href{https://arxiv.org/abs/1604.06741}{arXiv:1604.06741}.
+\bibitem{ald17} D. Aldous. The SI and SIR epidemics on general networks. \emph{Probability and Mathematical Statistics} 37(2) (2017), 229--234; published online 2018. \doi{10.19195/0208-4147.37.2.2}.
+\bibitem{abs} Y. Alimohammadi, C. Borgs and A. Saberi (2023). Locality of random digraphs on expanders. \emph{Annals of Probability} 51, 1249--1297. \doi{10.1214/22-AOP1618}.
+\bibitem{forecast} Y. Alimohammadi, C. Borgs, R. van der Hofstad and A. Saberi (2026). Epidemic forecasting on networks: bridging local samples with global outcomes. \emph{Operations Research} 74, 3057--3076. \doi{10.1287/opre.2023.0524}.
+\bibitem{ball} F. Ball and L. Critcher (2026). Multitype SIR epidemics among a population partitioned into households with proportionate global mixing. \emph{Journal of Mathematical Biology} 92, 77. \doi{10.1007/s00285-026-02359-5}.
+\bibitem{burch} J. Burchard, C. L. Nunn, B. W. Rogers, L. Do, D. Pasquale and J. W. Moody (2026). How transmission probability is distributed over the infectious period affects mean epidemic size in networks with cycles. \emph{PNAS Nexus} 5, pgag400. \doi{10.1093/pnasnexus/pgag400}.
+\bibitem{fransson} C. Fransson and P. Trapman (2019). SIR epidemics and vaccination on random graphs with clustering. \emph{Journal of Mathematical Biology} 78, 2369--2398. \doi{10.1007/s00285-019-01347-2}.
+\bibitem{bel} N. Goeyvaerts, E. Santermans, G. Potter, A. Torneri, K. Van Kerckhove, L. Willem, M. Aerts, P. Beutels and N. Hens (2018). Household members do not contact each other at random: implications for infectious disease modelling. \emph{Proceedings of the Royal Society B} 285, 20182201. \doi{10.1098/rspb.2018.2201}.
+\bibitem{hira} T. Hiraoka and J. Saramäki (2026). Disentangling epidemics and percolation. \href{https://arxiv.org/abs/2610.03573}{arXiv:2610.03573}.
+\bibitem{jlw} S. Janson, M. Luczak and P. Windridge (2014). Law of large numbers for the SIR epidemic on a random graph with given degrees. \emph{Random Structures \& Algorithms} 45, 726--763. \doi{10.1002/rsa.20575}.
+\bibitem{kenah} E. Kenah and J. M. Robins (2007). Network-based analysis of stochastic SIR epidemic models with random and proportionate mixing. \emph{Journal of Theoretical Biology} 249, 706--722. \doi{10.1016/j.jtbi.2007.09.011}.
+\bibitem{second} E. Kenah and J. M. Robins (2007). Second look at the spread of epidemics on networks. \emph{Physical Review E} 76, 036113. \doi{10.1103/PhysRevE.76.036113}.
+\bibitem{ergm} P. N. Krivitsky (2025). \href{https://cran.r-project.org/package=ergm.multi}{\emph{ergm.multi}}, R package version 0.3.0, The Statnet Project; \href{https://search.r-project.org/CRAN/refmans/ergm.multi/html/Goeyvaerts.html}{Goeyvaerts networks} curated by P. Coletti. Data file read at a pinned revision listed in the supplement.
+\bibitem{kuulasmaa} K. Kuulasmaa (1982). The spatial general epidemic and locally dependent random graphs. \emph{Journal of Applied Probability} 19, 745--758. \doi{10.2307/3213827}.
+\bibitem{toast} K. McCulloch, M. G. Roberts and C. R. Laing (2016). Exact analytical expressions for the final epidemic size of an SIR model on small networks. \emph{ANZIAM Journal} 57, 429--444. \doi{10.1017/S1446181116000043}.
+\bibitem{meester} R. Meester and P. Trapman (2010). Bounding basic characteristics of spatial epidemics with a new percolation model. \href{https://arxiv.org/abs/0812.4353}{arXiv:0812.4353v2}.
+\bibitem{miller07} J. C. Miller (2007). Epidemic size and probability in populations with heterogeneous infectivity and susceptibility. \emph{Physical Review E} 76, 010101. \doi{10.1103/PhysRevE.76.010101}.
+\bibitem{millbound} J. C. Miller (2008). Bounding the size and probability of epidemics on networks. \emph{Journal of Applied Probability} 45, 498--512. \doi{10.1239/jap/1214950363}.
+\bibitem{miller} J. C. Miller (2019). Distribution of outbreak sizes for SIR disease in finite populations. \href{https://arxiv.org/abs/1907.05138}{arXiv:1907.05138}.
+\bibitem{newman} M. E. J. Newman (2002). Spread of epidemic disease on networks. \emph{Physical Review E} 66, 016128. \doi{10.1103/PhysRevE.66.016128}.
+\bibitem{russo} L. Russo (1982). An approximate zero-one law. \emph{Zeitschrift für Wahrscheinlichkeitstheorie und verwandte Gebiete} 61, 129--139. \doi{10.1007/BF00537230}.
+\bibitem{trapman} P. Trapman (2007). On analytical approaches to epidemics on networks. \emph{Theoretical Population Biology} 71, 160--173. \doi{10.1016/j.tpb.2006.11.002}.
+\bibitem{wilkinson} R. R. Wilkinson and K. J. Sharkey (2018). Impact of the infectious period on epidemics. \emph{Physical Review E} 97, 052403. \doi{10.1103/PhysRevE.97.052403}.
+\end{thebibliography}
+\endgroup
+\end{document}

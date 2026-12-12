@@ -1,0 +1,47 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Digests
+        run: sha256sum -c SHA256SUMS
+      - name: Default replay (supplement/verify.py; regenerated tables and logs compared byte for byte)
+        working-directory: supplement
+        run: |
+          set -o pipefail
+          python -B verify.py | tee "$RUNNER_TEMP/verify.log"
+          for s in diamond verify_connector values households all_rates rate_maxima sensitivity moment_check profile_grid paths network_test; do
+            grep -qxF "PASS $s" "$RUNNER_TEMP/verify.log" || { echo "missing: PASS $s"; exit 1; }
+          done
+          grep -qxF 'All requested calculations match. Raw diary input: False Raw study inputs: False' "$RUNNER_TEMP/verify.log"
+      - name: Assertions required (verify.py and queue_check.py refuse -O)
+        run: |
+          if (cd supplement && python -O -B verify.py > "$RUNNER_TEMP/opt1.log" 2>&1); then echo "verify.py ran under -O"; exit 1; fi
+          grep -q 'Leave Python assertions enabled' "$RUNNER_TEMP/opt1.log"
+          if (cd independent-checks && python -O -B queue_check.py > "$RUNNER_TEMP/opt2.log" 2>&1); then echo "queue_check.py ran under -O"; exit 1; fi
+          grep -q 'Assertions are required' "$RUNNER_TEMP/opt2.log"
+      - name: Independent checks (standard output compared with the recorded files; no timing lines are printed)
+        run: |
+          (cd independent-checks && python -B independent_check.py --selfcheck graphs.csv > "$RUNNER_TEMP/independent_check.out")
+          diff -u independent-checks/independent_check_output.txt "$RUNNER_TEMP/independent_check.out"
+          (cd independent-checks && python -B queue_check.py > "$RUNNER_TEMP/queue_check.out")
+          diff -u independent-checks/output.txt "$RUNNER_TEMP/queue_check.out"
+          python -B independent-checks/grid/check.py supplement > "$RUNNER_TEMP/grid.out"
+          diff -u independent-checks/grid/output.txt "$RUNNER_TEMP/grid.out"

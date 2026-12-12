@@ -1,0 +1,7 @@
+Moment contrasts tested, including lower-order changes with no sign requirement: 504
+Two-moment and one-moment equalities respectively: [101, 29]
+Equally weighted households. Expected count from one uniform seed, including seed.
+site-bond 798209792437/282131398080 2.829212905295507
+Markov 32968104053/11467008000 2.8750397708800763
+independent 679846297/217448448 3.1264711394950955
+Differences from Markov, persons per household: -0.04582686558456922 0.2514313686150193

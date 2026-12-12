@@ -1,0 +1,4 @@
+0 -> 3 at unit rates: 3721/6912
+3 -> 0 at unit rates: 22319/41472
+Forward minus reverse at unit rates: 7/41472
+Verified the gap identity at 25 rational rates (degree bound 24).

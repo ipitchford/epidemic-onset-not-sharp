@@ -1,0 +1,10 @@
+Edge records, candidate IDs, too small, retained, retained ties: 6634423 2406 260 2146 0
+Excess records (all loops) among retained components after unique weighted tuples: 1335 affected networks 368
+Retained n range: 40 1729
+Distribution of D1: {2: 1, 3: 1, 4: 6, 5: 10, 6: 15, 7: 37, 8: 49, 9: 68, 10: 74, 11: 109, 12: 100, 13: 109, 14: 119, 15: 132, 16: 125, 17: 141, 18: 119, 19: 91, 20: 77, 21: 76, 22: 73, 23: 52, 24: 46, 25: 24, 26: 32, 27: 30, 28: 33, 29: 27, 30: 20, 31: 16, 32: 25, 33: 23, 34: 22, 35: 18, 36: 20, 37: 13, 38: 15, 39: 10, 40: 7, 41: 9, 42: 7, 43: 11, 44: 14, 45: 7, 46: 11, 47: 4, 48: 6, 49: 5, 50: 5, 51: 9, 52: 6, 53: 3, 54: 9, 55: 3, 56: 2, 57: 5, 58: 7, 59: 4, 60: 1, 61: 6, 62: 3, 64: 1, 65: 2, 66: 3, 67: 1, 68: 2, 69: 1, 70: 1, 71: 1, 74: 2, 75: 1, 76: 1, 78: 7, 79: 2, 80: 3, 81: 2, 84: 1, 86: 1, 90: 1, 94: 1, 95: 1, 100: 1, 106: 1, 119: 2, 127: 1, 135: 1, 143: 2, 169: 1}
+D1 smaller than degree: 876
+Grid totals on the 199-age model without calendar deadline. mcpos, mczero, mc2 and mc4 use negative predictions. mcneg uses positive predictions.
+{'unknown': 29962, 'flip': 11, 'pos': 82, 'mcneg': 6, 'escneg': 4, 'neg': 55796, 'mcpos': 62, 'mczero': 0, 'mc2': 6, 'mc4': 0}
+Zero estimates among positive predictions and largest wrong-sign standardised magnitude 0 0.4330225811643864
+Maximum absolute change in escape gap, lower bound in percentage points 0.4571539331429418
+Maximum absolute change in escape gap due to simplification, upper bound in percentage points 0.4571539331429418

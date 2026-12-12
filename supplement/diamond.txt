@@ -1,0 +1,6 @@
+Expected final counts {'s': Fraction(95, 36), 't': Fraction(137, 48)}
+s to t: 43/72 t to s: 29/48 gap: 1/144
+s to t False t to s False probability 421/2592
+s to t False t to s True probability 623/2592
+s to t True t to s False probability 605/2592
+s to t True t to s True probability 943/2592

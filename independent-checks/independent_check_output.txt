@@ -1,0 +1,17 @@
+PASS diamond t->s = 29/48
+PASS diamond s->t = 43/72
+PASS diamond gap = m1(m1 m3 - m2^2)
+PASS toast means 95/36 (deg-2 seed), 137/48 (deg-3 seed)
+PASS connector degrees
+PASS connector h+(1)=22326/41472, h-(1)=22319/41472
+PASS b = 165888/44645
+PASS b c+(1), b c-(1)
+PASS r_L in (0.99987, 0.99988)
+PASS r_R in (1.00012, 1.00013)
+PASS connector gap identity at r=1/3, 2, 7/5
+   B4=0.854102 A4=0.662742 G=0.397437 manyseed mean=0.169726 oneseed mean=0.056242
+PASS r=1 constants
+   households: exp=2.87504, bond=3.12647, sb=2.82921 weight 316
+PASS household means 2.87504 / 3.12647 / 2.82921
+PASS bracket sb <= exp <= bond on all 29 topologies
+ALL PASS

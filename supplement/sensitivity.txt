@@ -1,0 +1,6 @@
+Order 1 {1: 29, 2: 72, 3: 149, 4: 55, 5: 9, 6: 2}
+Order 2 {1: 17, 2: 77, 3: 156, 4: 54, 5: 10, 6: 2}
+Order 3 {1: 17, 2: 73, 3: 159, 4: 55, 5: 10, 6: 2}
+Order -1 {1: 17, 2: 73, 3: 158, 4: 56, 5: 10, 6: 2}
+Equal-household mean in percentage points at unit rates 0.06436601754313227
+Without extremal network 1983 pairs, mean and maximum in percentage points 0.08639523916251098 1.5046296296296295

@@ -1,0 +1,17 @@
+Triangle 199 D=7, c 0.1239388 front minus constant 5.20092094783417800E-9
+Triangle 199 D=7, c 0.1239389 front minus constant -1.72048355093817031E-8
+Triangle 200 D=7, c 0.1239388 front minus constant 5.20092094783417801E-9
+Triangle 200 D=7, c 0.1239389 front minus constant -1.72048355093817031E-8
+Peaked/constant two-step late loss strictly below 0.006.
+Rows 1160 weighted cells 12640
+Unweighted resolved signs {('+', '+'): 161, ('+', '-'): 48, ('-', '-'): 631}
+Positive triangle counts (K8 always negative) 14
+Extra exact capped discordances on stars 339 including 4 at D=7, c=.1
+All (mean, escape) signs {('?', '?'): 680, ('?', '+'): 141, ('+', '+'): 2591, ('?', '-'): 339, ('+', '-'): 580, ('-', '-'): 8309}
+D=7, c=.1 (mean, escape) signs {('?', '?'): 17, ('?', '+'): 8, ('+', '+'): 90, ('?', '-'): 4, ('+', '-'): 145, ('-', '-'): 52}
+Discordant labels by (D,c) {(7, Decimal('0.1')): 145, (8, Decimal('0.1')): 51, (9, Decimal('0.1')): 50, (9, Decimal('0.15')): 7, (10, Decimal('0.1')): 10, (10, Decimal('0.15')): 20, (11, Decimal('0.1')): 9, (11, Decimal('0.15')): 1, (12, Decimal('0.1')): 1, (12, Decimal('0.15')): 135, (13, Decimal('0.1')): 1, (13, Decimal('0.15')): 135, (14, Decimal('0.1')): 1, (14, Decimal('0.15')): 14} total 580
+Maximum positive-convolution bounds, deficit in expected count at 200 (constant, front):
+7.982708228819E-9 5.188463178880E-33
+Minimum resolved uncensored magnitudes (mean, escape) 2.369684288204E-5 6.094582191236E-5
+Additional K3/K8 grid and first-day checks passed.
+All independent values and sign checks agree with all CSV rows.

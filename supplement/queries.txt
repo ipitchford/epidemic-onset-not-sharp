@@ -1,0 +1,81 @@
+"Aldous" epidemic general pandemic sharp thresholds conjecture transition SIR proof counterexample graph 2026
+Aldous conjecture "SIR" "pandemic" sharp threshold heterogeneous epidemic counterexample proof 2026 "virulence"
+Aldous conjecture "The SI and SIR epidemics on general networks" sharp thresholds counterexample bond percolation erratum Easo general graphs disproof
+"Aldous" "incipient" "percolation" sharp threshold gap Easo giant general networks conjecture
+"The SI and SIR epidemics on general networks" counterexamples conjecture answer proof Aldous
+SIR undirected graphs directional asymmetry transmission probability undirected two terminal network "direction" edge weights epidemic percolation hierarchical lattices
+"SIR" "Aldous" thresholds large outbreaks expanders directed random graphs general networks Alimohammadi epidemics local convergence
+"percolation" "bow-tie" graph giant in out no strongly connected component percolation epidemics Kenah directed bottleneck
+"SIR" "directional" asymmetric spreading symmetric edges asymmetric probabilities in undirected networks source target influence two vertices
+"SIR" asymmetric probability transmission "reversibility" correlation forward backward undirected network two vertices epidemic percolation asymmetric infection probability
+percolation directed epidemics reachability bottleneck "Aldous" incipient SIR 2026 graph sequence arbitrary weighted emergence epidemic dichotomy conjecture
+site:arxiv.org sharpness directed percolation correlated epidemics "Aldous" arbitrary graphs SIR giant general graphs homogeneity
+site:oeis.org powers of two 1 2 4 8 16 32 64 128 geometric
+epidemic percolation networks SIR stochastic reciprocal attack probabilities transmission on motifs triangle diamond "symmetric" random recovery
+arxiv epidemic SIR expander graphs stochastic recoveries local limit branching process giant strongly connected random regular arbitrary infectious period 2026
+arxiv "local" "large-set expanders" SIR general infectious period epidemic probability variable correlated directed graph convergence 2026
+percolation large-set expanders epidemic SIR with random recovery correlated directed percolation local limit
+arxiv SIR branching configuration model Janson Luczak Windridge few infectives theorem final size random regular Ball Barbour Reinert
+"SIR" epidemic percolation "directed" giant strongly connected theorem configuration model random infectious period bow tie general directed 2026
+"epidemic" "site-bond percolation" Meester Trapman SIR 3-regular graph stochastic infectious periods exact probability reachability
+"acyclic" "reliability polynomial" digraph network s-t non-zero coefficients acyclic domination
+"SIR" network epidemic probability bond site percolation bounds variability Miller site-bond kenah outgoing paths contact network
+"SIR" random infectious periods site bond percolation comparison upper bound two moments Kuulasmaa Meester Trapman SIR site-bond spreads
+"incipient" "Aldous" threshold giant erratum problem proof weak concentration subtle gap Easo arbitrary graph sequence finitely many giant threshold counterexample
+"Aldous" "A note" percolation arbitrary graphs emergence giant threshold sufficiently slowly eps_n "subsequence" Easo graphs giant threshold
+site:arxiv.org "The incipient giant" Aldous graphs sequences existence threshold monotone properties universal giant component
+site:arxiv.org "Aldous" "threshold" percolation arbitrary finite graphs incipient Easo 2026 sharp threshold general finite sequences counterexample
+SIR "first two moments" transmissibility non seed degree three arbitrary networks site bond Miller stochastic epidemic infectious periods exactly moments
+"epidemics" "two moments" "transmissibility" "degree" outbreak size distribution graph SIR network conditional site-bond subcubic
+sharp threshold percolation emergence arbitrary finite graphs concentration log largest component Poincare inequality "Aldous" weak concentration new proof Easo
+"incipient giant" Aldous incipient giant component general graphs sharp threshold Poincare logarithm percolation
+"Aldous" percolation "giant" largest cluster general graphs concentration sharpness Easo definition threshold sequences
+"The incipient giant component in bond percolation on general finite weighted graphs" "erratum" or counterexample correction sharpness 2026 weighted graphs
+SIR "toast" Laing Roberts McCulloch 2016 expected size network 2.64 2.85
+SIR epidemic asymmetry pair probability graph network "3-regular" transmission stochastic bidirectional asymmetric triangle infectiousness reciprocity threshold conjecture Aldous site:arxiv.org
+"SIR" "degree three" infectious periods percolation site bond final size two moments directed "subcubic" exact coupling Karlijn Kuulasmaa epidemic threshold 4-regular homogeneous
+"McCulloch" "Laing" "toast" SIR Table network small motifs final epidemic size 2016 rates Table 3 2.85
+"SIR" epidemic network 2026 "2,146" contact networks percolation duration cycles
+"distribution" infectious period contact probability cycles PNAS Nexus pgag400 authors
+"Goeyvaerts" 2018 household physical contact 2018.2201 networks 318 members reporting analysed contact data
+"percolation" "SIR" "giant" "Efron–Stein" truncation size of the cluster ghost field sharpness susceptibility arbitrary graphs largest cluster log
+"Ball" Critcher 2026 household types R* 4.1 contact probabilities household multitype epidemic pg 02359-5
+"distribution of outbreak sizes" Miller SIR labelled graph reachability triangular equations exact epidemic percolation
+"Aldous" "SIR" network threshold solution disproof 2026 conjecture site:stat.berkeley.edu
+site:pubmed.ncbi.nlm.nih.gov Aldous conjecture threshold network SIR general counterexample 2026
+"726" 765 2014 Janson Windridge law SIR 20575
+site:pubmed.ncbi.nlm.nih.gov "proportionate mixing" Kenah 706 722 2007 JTB doi 10.1016
+site:documentserver.uhasselt.be 342 24 "household" Goeyvaerts 318 physical contacts households diary missing roles 2018
+"The SI and SIR epidemics" site:czasopisma.math.uni.wroc.pl OR site:math.uni.wroc.pl 229 234
+"spread" local weak convergence expander SIR infectious period "final size" site bond percolation asymptotic giant site expander bounds
+site:arxiv.org SIR large set expanders "site" "infectious" bond percolation local graph limits Miller upper lower site epidemic probability stochastic transmission periods
+"site percolation" "large-set expanders" giant local convergence site random graphs independent site locality Alimohammadi 2026
+site:arxiv.org "locally tree-like" "large-set" spread directed percolation stochastic epidemics expander outgoing dependence random vertices
+Miller bounding probability epidemics networks site percolation theorem reach probability lower bound any set susceptibility fixed transmissibility arbitrary networks
+"percolation" "site" "bond" "epidemics" Kuulasmaa locally dependent random graph path bound open directed graph roots comparison theorem nonindependent isotropic site percolation
+"locally tree-like" epidemic final size "out-transmissibility" independent of recovery periods Miller configuration epidemic targets independent equivalence percolation size of epidemic
+"SIR" "final size" "expanders" deterministic expander universal percolation reach random digraph epidemic percolation directed networks local convergence large-set spreading epidemics SIR survival upper lower site bond Kenah Miller
+"Disentangling epidemics and percolation" Hiraoka Saramaki preprint infection probability equivalence topology graph random infectious period
+"Epidemic Forecasting on Networks" "SIR" final size from local weak convergence assumptions time rate spreading strong giant contact arXiv graphon large time limit
+"Alimohammadi" "epidemic forecasting" time graph conditions seed ratio arxiv 2024 spread local weak convergence limit t to infinity
+"Fransson" "SIR epidemics and vaccination" 2019 backward susceptibility "triangles" branching bounds
+"Locality of random digraphs" 1249 AOP 1618 journal
+"Epidemic forecasting on networks" Alimohammadi changing recovery times SIR assumption locally tree-like contact probability percolation 2026
+"SIR" "cactus graphs" random infectious period percolation triangles message passing contact degree stochastic locally tree-like clustered random graphs exact final size transmission
+SIR epidemic cactus graph "site-bond" exact two moments site percolation triangular epidemic correlated transmissions "cactus" graph threshold
+percolation SIR random transmissibility moments triangles networks cactus "moments" Miller Fransson Trapman forward backward branching processes pairs
+"site-bond" "two moments" epidemic percolation network Miller variability heterogeneity lower bound probability epidemic exact cactus SIR triangular probability site bond percolation site probability p^2
+SIR epidemic percolation on networks trees of triangles second moment transmissibility
+"moments" "transmissibility" "SIR" epidemic network clustered final size number of moments infection probability biconnected components susceptibility sets cycle separators
+"moments of the transmissibility" epidemic final size graph moments clique SIR arbitrary graph "infectious period" minimum number moments cycles
+"epidemic" probability "moments" final size SIR "transmissibility" distribution higher moments networks Miller conditional biconnected blocks maximum degree reach exact arbitrary graphs
+"number of moments" "SIR" "infectious period" probability final size network epidemic susceptibility percolation closure exact control
+"epidemic" exact susceptibility SIR transmission powers articulation node block moment order closure percolation exact probability marginal graph arbitrary "transmissibility" moment topological distribution periods 2026
+"higher moments" "outbreak" transmissibility epidemic network "transmission profile" seed escape 2026 cycles paper Burchard new theorem variability cycles exact moments equivalence graphs
+"Burchard" "epidemic" cycles matched expected size mathematical proof conjecture non constant profile transmission Hiraoka 2026 biconnected graphs moments
+SIR epidemic final size moments cycles transmissibility exact topology network reachability arbitrary graphs susceptibility articulation points
+Burchard transmission profile cycles matched transmissibility higher moments epidemic size
+"Disentangling epidemics" Hiraoka Saramaki cycles expected epidemic size equivalence theorem individual transmission conditions
+"How transmission probability" "cycle" mean epidemic size Burchard profile distribution proof "transmissibility" 2026 Miller convex order epidemic epidemic size any cycles generalization
+Epidemic timing transmissibility profile geometric recovery sign reversal convex order matched chi squared timing epidemic size variable infectiousness cumulative distribution
+SIR graph networks comparison epidemic size transmissibility stochastic monotonicity individual infectivity cycles "second moment" sign reversal probability transmission profiles 2026 Burchard

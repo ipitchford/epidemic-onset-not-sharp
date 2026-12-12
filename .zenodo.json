@@ -1,0 +1,157 @@
+{
+ "title": "When epidemic onset is not sharp: a four-regular counterexample to Aldous's SIR conjecture, a degree-three boundary in the Markov model, and finite tests for network models",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> A four-regular counterexample to Aldous's SIR conjecture, a degree-three boundary in the Markov model, and finite tests for network models.</p><p><strong>Context.</strong> In an SIR epidemic each person is susceptible, then possibly infectious for a random period, then recovered. Classical theory says that, as the infection rate rises, outbreaks switch from reaching a negligible fraction of a large population to reaching a positive fraction at a well-defined threshold; this is proved for well-mixed and random network models. Aldous (2017, Conjecture 1, p. 233) conjectured that a deterministic threshold exists on every sequence of contact networks, in a very general SIR model, when a slowly growing number of randomly placed initial cases start the epidemic.</p><p><strong>Results.</strong> (1) The printed statement fails for a reason of quantifier order: different subsequences of networks can have different onsets (Proposition 1). (2) The substantive result (Theorem 2) is that failure persists after that loophole is closed. On deterministic connected four-regular graphs with identical people, equal symmetric contact rates and exponential infectious periods, the fraction ever infected has a non-degenerate two-point limit throughout a fixed open interval of the infection rate (0.99987 &lt; r_L &lt; r_R &lt; 1.00013), along every subsequence. At equal contact and recovery rates the limiting fractions are 0 and 0.42705, with probabilities 0.60256 and 0.39744. The mechanism is that one person's recovery clock is shared by all of that person's contacts, so infection crosses some small undirected graphs more easily in one direction: across a seven-vertex connector the two crossing probabilities are 22326/41472 and 22319/41472. Chaining connectors amplifies the difference to population scale. (3) In the same homogeneous Markov model, maximum degree three rules out such a mixed regime (Theorem 4), so four is the smallest degree that permits it. (4) The same quantifier issue affects the printed full-sequence form of a bond-percolation proposition of Aldous (2016) (Proposition 6); Theorem 7 gives an exact criterion for a single onset sequence, and Theorem 8 and Corollary 9 show that many disjoint routes across large cuts restore a deterministic onset. (5) For finite networks: the exact number D_j of moments of individual transmissibility that fix each moment of outbreak size (Theorem 10; only the mean matters on forests, two moments on cacti); a two-moment bracket for the mean outbreak size (Corollary 11); and a two-contact test for the sign of the change in mean outbreak size when infectiousness is concentrated early (Theorem 12). (6) Applied to 2,146 published networks, the test signs 55,878 of 85,840 comparisons without using simulation output; on 316 Belgian household contact graphs, 207 within-household pairs show directional differences in reach at every infection rate. No observed infection data are used.</p><p><strong>Related work.</strong> The conjecture is due to Aldous (2017); the bond-percolation statement to Aldous (2016). The directed-percolation representation of SIR, forward and backward survival, and the effect of heterogeneous infectiousness at fixed mean transmissibility are classical (Kuulasmaa 1982; Newman 2002; Kenah and Robins 2007; Trapman 2007; Miller 2007, 2008; Meester and Trapman). The finite-network questions were posed by Burchard et al. (2026), who established invariance on trees. Single-vertex replacement, Jensen's inequality, the single-crossing argument, the static reach representation and the upper half of the bracket are not claimed as new. No priority claim is made.</p><p><strong>Scope and assurance.</strong> The counterexample graphs are non-explicit, astronomically large and finely tuned; the mixed interval has width about 2.5e-4; the mixed regime needs fewer initial cases than satellite communities (k = o(log n)). They are a statement about a universal conjecture, not a model of any population. The degree-three boundary is proved only for identical people, exponential infectious periods and equal contact rates. The finite results assume static unweighted contacts and a common transmissibility law with equal probability to each contact; strict signs assume a uniform index case; the sign test ignores calendar deadlines (separate bounds handle the published 200-step protocol). The data sections use recorded contact structures and published simulation summaries, never observed infections. Assurance: AI-assisted research, internally checked by independent exact computation and adversarial review; not peer reviewed; the proofs are written by hand and not formalised in a proof assistant; the block lemma (Lemma 3) is written in condensed form. The exact rational connector values were derived by two separately written algorithms. At release the frozen package was replayed once from a fresh extraction, including the full replay from the three pinned public source files, and deliberately altered copies of a recorded value and of the household data were rejected. The C++ corpus audit in independent-checks/corpus/ was not re-run for this release.</p><p><strong>Author and licences.</strong> Anonymous. Text, figures, derived tables and documentation: CC0-1.0. Code: MIT. Third-party material is not redistributed: the household topology histogram is derived from the Goeyvaerts et al. (2018) contact data as distributed in the R package ergm.multi (GPL-3); statistics on the 2,146 networks are derived from the public replication package of Burchard et al. (2026), none of whose files or values is included. The full replay reads those sources after checking SHA-256 digests.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-12",
+ "keywords": [
+  "SIR epidemic",
+  "epidemic threshold",
+  "network epidemics",
+  "directed percolation",
+  "Aldous conjecture",
+  "counterexample",
+  "configuration model",
+  "random regular graphs",
+  "transmissibility heterogeneity",
+  "final size",
+  "site-bond percolation",
+  "household contact data"
+ ],
+ "notes": "Text, figures, derived tables and documentation CC0-1.0; code MIT; third-party data not redistributed (see LICENSE-TEXT.md).",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/epidemic-onset-not-sharp/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/epidemic-onset-not-sharp/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.19195/0208-4147.37.2.2",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/16-ECP21",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/22-AOP1618",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1287/opre.2023.0524",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00285-026-02359-5",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1093/pnasnexus/pgag400",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00285-019-01347-2",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1098/rspb.2018.2201",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/rsa.20575",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jtbi.2007.09.011",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/PhysRevE.76.036113",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.2307/3213827",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S1446181116000043",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/PhysRevE.76.010101",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1239/jap/1214950363",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/PhysRevE.66.016128",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF00537230",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.tpb.2006.11.002",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/PhysRevE.97.052403",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:1604.06741",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2610.03573",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:0812.4353",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:1907.05138",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}
